@@ -1,0 +1,220 @@
+---
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
+import { languages } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-badge">PU</div>
+    <span class="logo-text">Pemuda UMNO Padang Rengas</span>
+  </div>
+
+  <!-- Mobile Toggle -->
+  <button class="mobile-toggle" aria-label="Toggle Menu">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </button>
+
+  <div class="nav-menu">
+    <ul class="nav-links">
+      <li><a href={translatePath('/')}>{t('nav.tentang')}</a></li>
+      <li><a href={translatePath('/#organisasi')}>{t('nav.organisasi')}</a></li>
+      <li><a href={translatePath('/peluang')}>Peluang</a></li>
+      <li><a href={translatePath('/sumbangan')}>Sumbangan</a></li>
+      <li><a href={translatePath('/artikel')}>{t('nav.artikel')}</a></li>
+      <li><a href={translatePath('/faq')}>FAQ</a></li>
+      <li><a href={translatePath('/#suara')} class="nav-cta">{t('nav.suara')}</a></li>
+    </ul>
+
+    <div class="lang-switcher">
+        <button class="lang-btn">
+            {lang.toUpperCase()}
+        </button>
+        <div class="lang-dropdown">
+            {Object.entries(languages).map(([code, label]) => (
+                <a href={translatePath('/', code)}>{label}</a>
+            ))}
+        </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 72px;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .nav-badge {
+      width: 32px; height: 32px;
+      background: var(--red);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: #fff;
+    }
+    .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--red);
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .lang-switcher {
+        position: relative;
+        padding-bottom: 10px; /* Bridge for hover area */
+        margin-bottom: -10px;
+    }
+    .lang-btn {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--white);
+        padding: 0.3rem 0.6rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        cursor: pointer;
+        font-family: var(--font-mono);
+    }
+    .lang-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--offblack);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        min-width: 140px;
+        margin-top: 5px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+        transition-delay: 0.1s;
+    }
+    .lang-switcher:hover .lang-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        transition-delay: 0s;
+    }
+    .lang-dropdown a {
+        padding: 0.7rem 1rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+    .lang-dropdown a:hover {
+        background: var(--charcoal);
+        color: var(--white);
+    }
+
+    .mobile-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+    .mobile-toggle .bar {
+        width: 24px;
+        height: 1px;
+        background: var(--white);
+        transition: 0.3s;
+    }
+
+    @media (max-width: 992px) {
+        .nav-menu {
+            position: fixed;
+            top: 72px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 72px);
+            background: var(--black);
+            flex-direction: column;
+            padding: 3rem 1.5rem;
+            transform: translateX(100%);
+            transition: 0.4s ease-in-out;
+            z-index: 999;
+            gap: 2rem;
+        }
+        .nav-menu.active {
+            transform: translateX(0);
+        }
+        .nav-links {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+        }
+        .nav-links li { width: 100%; }
+        .nav-links a { font-size: 1.2rem; padding: 1rem; display: block; }
+        .mobile-toggle { display: flex; }
+        .logo-text { font-size: 0.85rem; }
+        nav { padding: 0 1.2rem; }
+    }
+</style>
+
+<script>
+    const toggle = document.querySelector('.mobile-toggle');
+    const menu = document.querySelector('.nav-menu');
+
+    toggle?.addEventListener('click', () => {
+        menu?.classList.toggle('active');
+        toggle.classList.toggle('active');
+    });
+
+    // Close menu when link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            menu?.classList.remove('active');
+            toggle?.classList.remove('active');
+        });
+    });
+</script>

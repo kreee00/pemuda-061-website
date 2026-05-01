@@ -1,0 +1,41 @@
+---
+interface Props {
+    number: string;
+    title: string;
+    description: string;
+}
+
+const { number, title, description } = Astro.props;
+---
+
+<div class="value-item">
+    <div class="value-num">{number}</div>
+    <div class="value-text">
+      <strong>{title}</strong>
+      <p>{description}</p>
+    </div>
+</div>
+
+<style>
+    .value-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: flex-start;
+    }
+    .value-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--red);
+      padding-top: 0.2rem;
+      flex-shrink: 0;
+    }
+    .value-text strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+    .value-text p { font-size: 0.85rem; color: var(--muted); }
+</style>

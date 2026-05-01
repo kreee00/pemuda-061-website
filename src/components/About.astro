@@ -1,0 +1,102 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id="tentang">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="section-tag">// {t('section.about.tag')}</p>
+          <h2 class="section-title">{t('section.about.title')}</h2>
+          <div class="about-description">
+            <slot name="description" />
+          </div>
+          <div class="about-stat-row">
+            <div class="stat-card">
+              <div class="stat-num">9+</div>
+              <div class="stat-label">Cawangan</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">70+</div>
+              <div class="stat-label">Tahun UMNO</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num">1</div>
+              <div class="stat-label">Padang Rengas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-values reveal">
+            <slot name="values" />
+        </div>
+      </div>
+    </div>
+</section>
+
+<style>
+    #tentang { background: var(--offblack); padding: 6rem 2.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-description {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin-bottom: 1.2rem;
+    }
+    .about-stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .stat-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.5rem 1.2rem;
+      text-align: center;
+      background: var(--charcoal);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    
+    @media (max-width: 768px) {
+        #tentang { padding: 4rem 1.2rem; }
+        .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+        .about-stat-row { gap: 0.8rem; }
+    }
+</style>

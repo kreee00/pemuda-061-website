@@ -1,0 +1,138 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<section id="acara">
+    <div class="section-inner">
+      <p class="section-tag reveal">// {t('section.events.tag')}</p>
+      <h2 class="section-title reveal">{t('section.events.title')}</h2>
+      <p class="section-lead reveal">Ikuti program dan acara terkini Pemuda UMNO Bahagian Padang Rengas.</p>
+
+      <div class="embed-toggle reveal">
+        <button class="toggle-btn active" data-type="luma">📅 Luma</button>
+        <button class="toggle-btn" data-type="gcal">🗓 Google Calendar</button>
+      </div>
+
+      <div class="events-embed-wrapper reveal">
+        <div id="embed-luma" class="embed-container">
+          <div class="events-placeholder">
+            <div class="big-icon">📅</div>
+            <p><strong>Embed Luma Calendar</strong></p>
+            <p>Gantikan placeholder ini dengan embed Luma anda.</p>
+            <br/>
+            <!-- iframe will go here -->
+          </div>
+        </div>
+
+        <div id="embed-gcal" class="embed-container hidden">
+          <div class="events-placeholder">
+            <div class="big-icon">🗓</div>
+            <p><strong>Embed Google Calendar</strong></p>
+            <p>Gantikan placeholder ini dengan embed Google Calendar anda.</p>
+            <br/>
+            <!-- iframe will go here -->
+          </div>
+        </div>
+      </div>
+
+      <p class="events-hint">
+        * Untuk maklumat acara lanjut, hubungi mana-mana ketua cawangan atau ikuti IG rasmi kami.
+      </p>
+    </div>
+</section>
+
+<style>
+    #acara { background: var(--black); padding: 6rem 2.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .section-lead {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 1rem;
+      margin-bottom: 3rem;
+    }
+    .events-embed-wrapper {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--charcoal);
+      min-height: 400px;
+    }
+    .events-placeholder {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    .big-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+    .embed-toggle {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .toggle-btn {
+      background: var(--charcoal);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 0.5rem 1.2rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toggle-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    .events-hint {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      #acara { padding: 4rem 1.2rem; }
+    }
+</style>
+
+<script>
+    const btns = document.querySelectorAll('.toggle-btn');
+    const embeds = document.querySelectorAll('.embed-container');
+
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const type = (btn as HTMLElement).dataset.type;
+            
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            embeds.forEach(embed => {
+                if (embed.id === `embed-${type}`) {
+                    embed.classList.remove('hidden');
+                } else {
+                    embed.classList.add('hidden');
+                }
+            });
+        });
+    });
+</script>

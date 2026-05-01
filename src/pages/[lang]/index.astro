@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import ValueItem from '../../components/ValueItem.astro';
+import OrgChart from '../../components/OrgChart.astro';
+import Directory from '../../components/Directory.astro';
+import Events from '../../components/Events.astro';
+import Feedback from '../../components/Feedback.astro';
+import Footer from '../../components/Footer.astro';
+import { ui } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en' } },
+    { params: { lang: 'zh' } },
+    { params: { lang: 'ta' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang as keyof typeof ui);
+
+const content = {
+    en: {
+        desc1: "Pemuda UMNO Padang Rengas Division is the youth wing of the United Malays National Organization (UMNO) in the Padang Rengas area, Perak. We operate under the Padang Rengas Division and cover various branches spread throughout this parliamentary area.",
+        desc2: "Our mission is clear: to defend the interests of local youth, raise community issues to a higher level, and ensure every youth in Padang Rengas has the opportunity to succeed.",
+        v1: { t: "Defending the People", d: "We stand firm with the people of Padang Rengas — fighting for issues like roads, education, and the local economy." },
+        v2: { t: "Empowering Youth", d: "Job opportunities, scholarships, skill training — we act as a bridge between youth and available opportunities." },
+        v3: { t: "Integrity & Trust", d: "We serve with honesty, transparency, and accountability to every member and the community." },
+        v4: { t: "Preserving Heritage", d: "Padang Rengas is a land rich in history. We develop while respecting our roots and local identity." }
+    },
+    zh: {
+        desc1: "巴东伦阁巫青团是霹雳州巴东伦阁区部马来民族统一机构（巫统）的青年翼。我们在巴东伦阁区部下运作，涵盖了分布在整个议会选区的各个支部。",
+        desc2: "我们的使命非常明确：捍卫当地青年的利益，将社区问题提升到更高层面，并确保巴东伦阁的每一位青年都有成功的机会。",
+        v1: { t: "捍卫人民", d: "我们坚定地与巴东伦阁人民站在一起——为道路、教育和当地经济等问题而奋斗。" },
+        v2: { t: "赋能青年", d: "就业机会、奖学金、技能培训——我们充当青年与现有机会之间的桥梁。" },
+        v3: { t: "正直与信任", d: "我们以诚实、透明和对每一位成员及社区负责的态度提供服务。" },
+        v4: { t: "保护遗产", d: "巴东伦阁是一片历史悠久的土地。我们在发展的同时尊重我们的根源和当地特色。" }
+    },
+    ta: {
+        desc1: "படாங் ரெங்காஸ் அம்னோ இளைஞர் என்பது பேராக் மாநிலத்தின் படாங் ரெங்காஸ் பகுதியில் உள்ள மலாய் தேசிய அமைப்பின் (அம்னோ) இளைஞர் பிரிவாகும். நாங்கள் படாங் ரெங்காஸ் பிரிவின் கீழ் செயல்படுகிறோம் மற்றும் இந்த நாடாளுமன்ற பகுதி முழுவதும் பரவியுள்ள பல்வேறு கிளைகளை உள்ளடக்கியுள்ளோம்.",
+        desc2: "எங்கள் நோக்கம் தெளிவானது: உள்ளூர் இளைஞர்களின் நலன்களைப் பாதுகாப்பது, சமூகப் பிரச்சினைகளை உயர் மட்டத்திற்கு உயர்த்துவது மற்றும் படாங் ரெங்காஸில் உள்ள ஒவ்வொரு இளைஞருக்கும் வெற்றிபெற வாய்ப்பு இருப்பதை உறுதி செய்வது.",
+        v1: { t: "மக்களைப் பாதுகாத்தல்", d: "படாங் ரெங்காஸ் மக்களுடன் நாங்கள் உறுதியாக நிற்கிறோம் - சாலைகள், கல்வி மற்றும் உள்ளூர் பொருளாதாரம் போன்ற பிரச்சினைகளுக்காகப் போராடுகிறோம்." },
+        v2: { t: "இளைஞர்களுக்கு அதிகாரமளித்தல்", d: "வேலை வாய்ப்புகள், உதவித்தொகைகள், திறன் பயிற்சி - இளைஞர்களுக்கும் கிடைக்கும் வாய்ப்புகளுக்கும் இடையில் ஒரு பாலமாக நாங்கள் செயல்படுகிறோம்." },
+        v3: { t: "நேர்மை மற்றும் நம்பிக்கை", d: "ஒவ்வொரு உறுப்பினருக்கும் சமூகத்திற்கும் நேர்மை, வெளிப்படைத்தன்மை மற்றும் பொறுப்புக்கூறலுடன் நாங்கள் சேவை செய்கிறோம்." },
+        v4: { t: "பாரம்பரியத்தைப் பாதுகாத்தல்", d: "படாங் ரெங்காஸ் வரலாறு நிறைந்த ஒரு நிலம். எமது வேர்களையும் உள்ளூர் அடையாளத்தையும் மதித்து நாங்கள் அபிவிருத்தி செய்கிறோம்." }
+    }
+}
+---
+
+<BaseLayout title={t('hero.title')} lang={lang}>
+	<Navbar />
+	<main>
+		<Hero />
+        
+        <hr class="divider" />
+
+        <About>
+            <div slot="description">
+                <p style="margin-bottom: 1rem;">
+                    {content[lang as keyof typeof content].desc1}
+                </p>
+                <p>
+                    {content[lang as keyof typeof content].desc2}
+                </p>
+            </div>
+            <div slot="values">
+                <ValueItem 
+                    number="01" 
+                    title={content[lang as keyof typeof content].v1.t}
+                    description={content[lang as keyof typeof content].v1.d}
+                />
+                <ValueItem 
+                    number="02" 
+                    title={content[lang as keyof typeof content].v2.t}
+                    description={content[lang as keyof typeof content].v2.d}
+                />
+                <ValueItem 
+                    number="03" 
+                    title={content[lang as keyof typeof content].v3.t}
+                    description={content[lang as keyof typeof content].v3.d}
+                />
+                <ValueItem 
+                    number="04" 
+                    title={content[lang as keyof typeof content].v4.t}
+                    description={content[lang as keyof typeof content].v4.d}
+                />
+            </div>
+        </About>
+
+        <hr class="divider" />
+
+        <OrgChart />
+
+        <hr class="divider" />
+
+        <Directory />
+
+        <hr class="divider" />
+
+        <Events />
+
+        <hr class="divider" />
+
+        <Feedback />
+
+	</main>
+    <Footer />
+</BaseLayout>

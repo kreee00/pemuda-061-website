@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import ValueItem from '../components/ValueItem.astro';
+import OrgChart from '../components/OrgChart.astro';
+import Directory from '../components/Directory.astro';
+import Events from '../components/Events.astro';
+import Feedback from '../components/Feedback.astro';
+import Footer from '../components/Footer.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<BaseLayout title={t('hero.title')} lang={lang}>
+	<Navbar />
+	<main>
+		<Hero />
+        
+        <hr class="divider" />
+
+        <About>
+            <div slot="description">
+                <p style="margin-bottom: 1rem;">
+                    Pemuda UMNO Bahagian Padang Rengas adalah sayap belia Pertubuhan Kebangsaan Melayu Bersatu (UMNO) di kawasan Padang Rengas, Perak. Kami beroperasi di bawah Bahagian Padang Rengas dan merangkumi pelbagai cawangan yang tersebar di seluruh kawasan parlimen ini.
+                </p>
+                <p>
+                    Misi kami adalah jelas: membela kepentingan belia tempatan, mengangkat isu-isu masyarakat kepada peringkat yang lebih tinggi, dan memastikan setiap belia di Padang Rengas mempunyai peluang untuk berjaya.
+                </p>
+            </div>
+            <div slot="values">
+                <ValueItem 
+                    number="01" 
+                    title="Membela Rakyat" 
+                    description="Kami berdiri teguh bersama rakyat Padang Rengas — memperjuangkan isu jalan raya, pendidikan, dan ekonomi tempatan." 
+                />
+                <ValueItem 
+                    number="02" 
+                    title="Memperkasa Belia" 
+                    description="Peluang pekerjaan, biasiswa, latihan kemahiran — kami jadi jambatan antara belia dan peluang yang ada." 
+                />
+                <ValueItem 
+                    number="03" 
+                    title="Integriti & Amanah" 
+                    description="Kami berkhidmat dengan jujur, telus, and bertanggungjawab kepada setiap ahli dan masyarakat." 
+                />
+                <ValueItem 
+                    number="04" 
+                    title="Menjaga Warisan" 
+                    description="Padang Rengas adalah tanah yang kaya sejarah. Kami membangun sambil menghormati akar dan identiti tempatan." 
+                />
+            </div>
+        </About>
+
+        <hr class="divider" />
+
+        <OrgChart />
+
+        <hr class="divider" />
+
+        <Directory />
+
+        <hr class="divider" />
+
+        <Events />
+
+        <hr class="divider" />
+
+        <Feedback />
+
+	</main>
+    <Footer />
+</BaseLayout>

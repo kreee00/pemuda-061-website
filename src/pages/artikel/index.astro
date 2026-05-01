@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const articles = await getCollection('articles', ({ data }) => {
+  return data.lang === lang;
+});
+articles.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<BaseLayout title={`Artikel - ${t('hero.title')}`} lang={lang}>
+    <Navbar />
+    <main class="articles-container">
+        <header class="page-header">
+            <p class="section-tag">// Artikel</p>
+            <h1 class="section-title">Wacana & Isu</h1>
+            <p class="section-lead">Koleksi artikel, pendapat, dan perkongsian isu semasa dari Pemuda UMNO Padang Rengas.</p>
+        </header>
+
+        <div class="articles-grid">
+            {articles.map(article => (
+                <a href={translatePath(`/artikel/${article.slug}`)} class="article-card">
+                    <div class="article-meta">
+                        {article.data.pubDate.toLocaleDateString()}
+                    </div>
+                    <h2 class="article-title">{article.data.title}</h2>
+                    <p class="article-desc">{article.data.description}</p>
+                    <div class="article-footer">
+                        <span class="author">{article.data.author}</span>
+                        <span class="read-more">Baca Lanjut →</span>
+                    </div>
+                </a>
+            ))}
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .articles-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 8rem 1.5rem 5rem;
+    }
+    .page-header {
+        margin-bottom: 4rem;
+        text-align: center;
+    }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .section-lead {
+        color: var(--muted);
+        font-size: 1.1rem;
+    }
+    .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+    }
+    .article-card {
+        background: var(--charcoal);
+        border: 1px solid var(--line);
+        padding: 2rem;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .article-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--red);
+    }
+    .article-meta {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--red);
+        margin-bottom: 1rem;
+    }
+    .article-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        line-height: 1.3;
+    }
+    .article-desc {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        flex-grow: 1;
+    }
+    .article-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+    }
+    .author {
+        color: var(--white);
+        font-weight: 500;
+    }
+    .read-more {
+        color: var(--red);
+        font-weight: 600;
+    }
+</style>

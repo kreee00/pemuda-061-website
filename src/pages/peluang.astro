@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const scholarships = await getCollection('scholarships', ({ data }) => data.lang === lang);
+---
+
+<BaseLayout title={`Peluang & Bantuan - ${t('hero.title')}`} lang={lang}>
+    <Navbar />
+    <main class="page-container">
+        <header class="page-header">
+            <p class="section-tag">// Peluang & Bantuan</p>
+            <h1 class="section-title">Biasiswa & Geran</h1>
+            <p class="section-lead">Inisiatif untuk menyokong pendidikan dan ekonomi belia Padang Rengas.</p>
+        </header>
+
+        <div class="opportunities-grid">
+            {scholarships.map(s => (
+                <div class="opp-card">
+                    <div class="opp-provider">{s.data.provider}</div>
+                    <h3 class="opp-title">{s.data.title}</h3>
+                    <p class="opp-deadline">Tarikh Tutup: {s.data.deadline}</p>
+                    <a href={s.data.link} target="_blank" class="opp-link">Mohon Sekarang</a>
+                </div>
+            ))}
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .page-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 8rem 1.5rem 5rem;
+    }
+    .page-header { margin-bottom: 4rem; text-align: center; }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .section-lead { color: var(--muted); font-size: 1.1rem; }
+    
+    .opportunities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    .opp-card {
+        background: var(--charcoal);
+        border: 1px solid var(--line);
+        padding: 2rem;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease;
+    }
+    .opp-card:hover { transform: translateY(-5px); border-color: var(--red); }
+    .opp-provider {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--red);
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+    }
+    .opp-title { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 1rem; }
+    .opp-deadline { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; flex-grow: 1; }
+    .opp-link {
+        display: block;
+        text-align: center;
+        background: var(--red);
+        padding: 0.8rem;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+    .opp-link:hover { background: var(--red-dark); }
+</style>

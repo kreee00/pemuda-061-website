@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const faqs = await getCollection('faq', ({ data }) => {
+  return data.lang === lang;
+});
+faqs.sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={`FAQ - ${t('hero.title')}`} lang={lang}>
+    <Navbar />
+    <main class="faq-container">
+        <header class="page-header">
+            <p class="section-tag">// FAQ</p>
+            <h1 class="section-title">Soalan Lazim</h1>
+            <p class="section-lead">Segala jawapan kepada persoalan anda mengenai Pemuda UMNO Padang Rengas.</p>
+        </header>
+
+        <div class="faq-list">
+            {faqs.map(async (f) => {
+                const { Content } = await f.render();
+                return (
+                    <details class="faq-item">
+                        <summary>{f.data.question}</summary>
+                        <div class="faq-content">
+                            <Content />
+                        </div>
+                    </details>
+                );
+            })}
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .faq-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 8rem 1.5rem 5rem;
+    }
+    .page-header {
+        margin-bottom: 4rem;
+        text-align: center;
+    }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .section-lead {
+        color: var(--muted);
+        font-size: 1.1rem;
+    }
+    .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .faq-item {
+        background: var(--charcoal);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    summary {
+        padding: 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.1rem;
+    }
+    summary::after {
+        content: '+';
+        font-family: var(--font-mono);
+        color: var(--red);
+        font-size: 1.5rem;
+        transition: transform 0.3s;
+    }
+    details[open] summary::after {
+        transform: rotate(45deg);
+    }
+    .faq-content {
+        padding: 0 1.5rem 1.5rem;
+        color: var(--muted);
+        line-height: 1.7;
+    }
+</style>

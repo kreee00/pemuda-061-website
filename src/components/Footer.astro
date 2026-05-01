@@ -1,0 +1,58 @@
+---
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<footer>
+    <div class="footer-logo">Pemuda <span>UMNO</span> Padang Rengas</div>
+    <div class="footer-sub">Bahagian Padang Rengas · Perak Darul Ridzuan</div>
+    <div class="footer-links">
+      <a href={translatePath('#tentang')}>{t('nav.tentang')}</a>
+      <a href={translatePath('#organisasi')}>{t('nav.organisasi')}</a>
+      <a href={translatePath('#direktori')}>{t('nav.direktori')}</a>
+      <a href={translatePath('#acara')}>{t('nav.acara')}</a>
+      <a href={translatePath('#suara')}>{t('nav.suara')}</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+    </div>
+    <div class="footer-copy">© 2026 PEMUDA UMNO BAHAGIAN PADANG RENGAS · LAMAN WEB RASMI</div>
+</footer>
+
+<style>
+    footer {
+      background: var(--offblack);
+      border-top: 1px solid var(--line);
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: rgba(247,245,242,0.25);
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 768px) {
+        footer { padding: 3rem 1.2rem; }
+        .footer-links { gap: 1rem; }
+    }
+</style>
