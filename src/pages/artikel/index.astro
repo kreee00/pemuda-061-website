@@ -18,23 +18,28 @@ articles.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 <BaseLayout title={`Artikel - ${t('hero.title')}`} lang={lang}>
     <Navbar />
     <main class="articles-container">
-        <header class="page-header">
-            <p class="section-tag">// Artikel</p>
-            <h1 class="section-title">Wacana & Isu</h1>
-            <p class="section-lead">Koleksi artikel, pendapat, dan perkongsian isu semasa dari Pemuda UMNO Padang Rengas.</p>
+        <header class="page-header reveal">
+            <p class="section-tag">Wacana Pemuda</p>
+            <h1 class="section-title">Artikel & Isu</h1>
+            <p class="section-lead">Koleksi pandangan, analisis, dan perkongsian isu semasa dari Pemuda UMNO Padang Rengas.</p>
         </header>
 
         <div class="articles-grid">
             {articles.map(article => (
-                <a href={translatePath(`/artikel/${article.slug}`)} class="article-card">
-                    <div class="article-meta">
-                        {article.data.pubDate.toLocaleDateString()}
+                <a href={translatePath(`/artikel/${article.slug}`)} class="article-card reveal">
+                    <div class="article-image">
+                        <img src={article.data.image || '/pemuda-061-website/images/logo/umno-logo.png'} alt={article.data.title} />
                     </div>
-                    <h2 class="article-title">{article.data.title}</h2>
-                    <p class="article-desc">{article.data.description}</p>
-                    <div class="article-footer">
-                        <span class="author">{article.data.author}</span>
-                        <span class="read-more">Baca Lanjut →</span>
+                    <div class="article-body">
+                        <div class="article-meta">
+                            {article.data.pubDate.toLocaleDateString()}
+                        </div>
+                        <h2 class="article-title">{article.data.title}</h2>
+                        <p class="article-desc">{article.data.description}</p>
+                        <div class="article-footer">
+                            <span class="author">Oleh {article.data.author}</span>
+                            <span class="read-more">Baca Lanjut</span>
+                        </div>
                     </div>
                 </a>
             ))}
@@ -45,67 +50,97 @@ articles.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
 <style>
     .articles-container {
-        max-width: 1100px;
+        max-width: 1200px;
         margin: 0 auto;
-        padding: 8rem 1.5rem 5rem;
+        padding: 10rem 1.5rem 8rem;
     }
     .page-header {
-        margin-bottom: 4rem;
+        margin-bottom: 6rem;
         text-align: center;
     }
     .section-tag {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--red);
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
     }
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 1.2rem;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
     }
     .section-lead {
-        color: var(--muted);
-        font-size: 1.1rem;
+        color: var(--text-muted);
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
     }
     .articles-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 2rem;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 3rem;
     }
     .article-card {
-        background: var(--charcoal);
+        background: var(--white);
         border: 1px solid var(--line);
-        padding: 2rem;
-        border-radius: 12px;
+        border-radius: 24px;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        transition: transform 0.3s ease, border-color 0.3s ease;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: var(--shadow);
     }
     .article-card:hover {
-        transform: translateY(-5px);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
         border-color: var(--red);
+    }
+    .article-image {
+        height: 220px;
+        overflow: hidden;
+    }
+    .article-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .article-card:hover .article-image img {
+        transform: scale(1.05);
+    }
+    .article-body {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
     }
     .article-meta {
         font-family: var(--font-mono);
-        font-size: 0.75rem;
+        font-size: 0.8rem;
         color: var(--red);
         margin-bottom: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
     }
     .article-title {
         font-family: var(--font-display);
-        font-size: 1.5rem;
+        font-size: 1.6rem;
         margin-bottom: 1rem;
-        line-height: 1.3;
+        line-height: 1.2;
+        color: var(--text-main);
+        font-weight: 700;
     }
     .article-desc {
-        color: var(--muted);
-        font-size: 0.95rem;
-        line-height: 1.6;
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.5;
         margin-bottom: 2rem;
         flex-grow: 1;
     }
@@ -114,13 +149,18 @@ articles.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
         justify-content: space-between;
         align-items: center;
         font-size: 0.85rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
     }
     .author {
-        color: var(--white);
-        font-weight: 500;
+        color: var(--text-main);
+        font-weight: 600;
     }
     .read-more {
         color: var(--red);
-        font-weight: 600;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
     }
 </style>

@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/pemuda-061-website',
   i18n: {
     defaultLocale: 'ms',
-    locales: ['ms', 'en', 'zh', 'ta'],
+    locales: ['ms', 'en'],
     routing: {
         prefixDefaultLocale: false
     }

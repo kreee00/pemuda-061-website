@@ -4,22 +4,57 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import ValueItem from '../components/ValueItem.astro';
-import OrgChart from '../components/OrgChart.astro';
-import Directory from '../components/Directory.astro';
 import Events from '../components/Events.astro';
 import Feedback from '../components/Feedback.astro';
 import Footer from '../components/Footer.astro';
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles', ({ data }) => {
+  return data.lang === lang;
+});
+articles.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const latestArticles = articles.slice(0, 3);
 ---
 
 <BaseLayout title={t('hero.title')} lang={lang}>
 	<Navbar />
 	<main>
 		<Hero />
-        
+
+        <hr class="divider" />
+
+        <section class="latest-articles reveal">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="section-tag">WACANA & ISU</p>
+                        <h2 class="section-title">Artikel Terkini</h2>
+                    </div>
+                    <a href={translatePath('/artikel')} class="view-all">Lihat Semua →</a>
+                </div>
+
+                <div class="articles-grid">
+                    {latestArticles.map(article => (
+                        <a href={translatePath(`/artikel/${article.slug}`)} class="article-card">
+                            <div class="article-image">
+                                <img src={article.data.image || '/pemuda-061-website/images/logo/umno-logo.png'} alt={article.data.title} />
+                            </div>
+                            <div class="article-body">
+                                <p class="article-date">{article.data.pubDate.toLocaleDateString()}</p>
+                                <h3>{article.data.title}</h3>
+                                <p class="article-desc">{article.data.description}</p>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </section>
+
         <hr class="divider" />
 
         <About>
@@ -57,14 +92,6 @@ const t = useTranslations(lang);
 
         <hr class="divider" />
 
-        <OrgChart />
-
-        <hr class="divider" />
-
-        <Directory />
-
-        <hr class="divider" />
-
         <Events />
 
         <hr class="divider" />
@@ -74,3 +101,98 @@ const t = useTranslations(lang);
 	</main>
     <Footer />
 </BaseLayout>
+
+<style>
+    .latest-articles {
+        padding: 8rem 0;
+        background: var(--bg-primary);
+    }
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 4rem;
+    }
+    .section-tag {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--red);
+        letter-spacing: 0.2em;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+    }
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        color: var(--text-main);
+    }
+    .view-all {
+        color: var(--red);
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2.5rem;
+    }
+    .article-card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow);
+    }
+    .article-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        border-color: var(--red);
+    }
+    .article-image {
+        height: 200px;
+    }
+    .article-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .article-body {
+        padding: 1.5rem;
+    }
+    .article-date {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--red);
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+    .article-body h3 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.3;
+        color: var(--text-main);
+    }
+    .article-desc {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+    }
+</style>

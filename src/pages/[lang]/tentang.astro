@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import OrgChart from '../../components/OrgChart.astro';
+import Directory from '../../components/Directory.astro';
+import { ui } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang as keyof typeof ui);
+
+const content = {
+    en: {
+        heroTitle: "Building the Future of",
+        historyUMNO: "The United Malays National Organization (UMNO) was officially established on May 11, 1946, at Istana Besar, Johor Bahru. UMNO's birth was the result of a Malay uprising against the formation of the Malayan Union, which was seen as a threat to the sovereignty of the Malay Rulers and the rights of the Malays.",
+        historyUMNO2: "Under the leadership of Dato' Onn Jaafar, UMNO became a unifying force for Malays from all over the country, igniting the flame of struggle for independence and building a sovereign nation-state.",
+        historyPemuda: "The UMNO Youth Movement of Malaysia was established on August 26, 1949, in Kuala Lumpur. Since its inception, UMNO Youth has been the backbone of the party's strength, acting as the main driver in every arena of struggle.",
+        historyPemuda2: "Padang Rengas UMNO Youth continues to carry this torch at the grassroots level, focusing on youth development, community welfare, and acting as a bridge between leaders and the younger generation in Padang Rengas."
+    }
+}
+
+const c = content[lang as keyof typeof content];
+---
+
+<BaseLayout title={`About Us - ${t('hero.title')}`} lang={lang}>
+    <Navbar />
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="container">
+                <p class="section-tag reveal">{t('section.about.tag')}</p>
+                <h1 class="reveal">{c.heroTitle} <br/><span>Padang Rengas</span></h1>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <div class="container">
+                <div class="history-grid">
+                    <div class="history-content reveal">
+                        <h2 class="section-title">{t('section.history.title')}</h2>
+                        <p>{c.historyUMNO}</p>
+                        <p>{c.historyUMNO2}</p>
+                    </div>
+                    <div class="history-image reveal">
+                        <div class="image-placeholder">
+                            <span>FOTO PENUBUHAN 1946</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="history-grid reverse">
+                    <div class="history-content reveal">
+                        <h2 class="section-title">{t('section.history.pemuda')}</h2>
+                        <p>{c.historyPemuda}</p>
+                        <p>{c.historyPemuda2}</p>
+                    </div>
+                    <div class="history-image reveal">
+                        <div class="image-placeholder">
+                            <span>FOTO PEMUDA AKTIF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Anthem Section -->
+        <section class="anthem-section">
+            <div class="container">
+                <h2 class="section-title text-center reveal">{t('section.anthem.title')}</h2>
+                <div class="anthem-grid">
+                    <div class="lyrics-card reveal">
+                        <h3>Sang Saka Bangsa</h3>
+                        <p class="lyrics">
+                            Bersatu kita bersatu<br/>
+                            Dengan setia berganding bahu<br/>
+                            Jiwa teguh berpadu<br/>
+                            Kita rumpun Melayu<br/><br/>
+                            
+                            Bersatu bersetia berkhidmat<br/>
+                            Cogan setia yang keramat<br/>
+                            UMNO sebuah amanat<br/>
+                            Untuk bangsa dan juga negara
+                        </p>
+                        <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">* The UMNO anthem is traditionally sung in Malay.</p>
+                    </div>
+                    <div class="video-container reveal">
+                        <div class="youtube-embed">
+                            <iframe 
+                                width="100%" 
+                                height="315" 
+                                src="https://www.youtube.com/embed/P66X5T_Rz0k" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="video-caption">UMNO Official Anthem: Sang Saka Bangsa</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider" />
+
+        <OrgChart />
+
+        <hr class="divider" />
+
+        <Directory />
+
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .about-hero {
+        padding: 10rem 0 6rem;
+        background: var(--bg-secondary);
+        text-align: center;
+    }
+    .about-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--text-main);
+    }
+    .about-hero h1 span { color: var(--red); }
+
+    .history-section { padding: 8rem 0; }
+    .history-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        margin-bottom: 8rem;
+    }
+    .history-grid.reverse { direction: rtl; }
+    .history-grid.reverse .history-content { direction: ltr; }
+    
+    .history-content h2 {
+        font-family: var(--font-display);
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        color: var(--text-main);
+    }
+    .history-content p {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 1.2rem;
+    }
+
+    .history-image .image-placeholder {
+        aspect-ratio: 16 / 10;
+        background: var(--bg-secondary);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+    }
+    .history-image span {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        opacity: 0.5;
+    }
+
+    .anthem-section {
+        padding: 8rem 0;
+        background: var(--bg-secondary);
+    }
+    .anthem-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        margin-top: 4rem;
+        align-items: start;
+    }
+    .lyrics-card {
+        background: var(--white);
+        padding: 3rem;
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+    }
+    .lyrics-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        margin-bottom: 2rem;
+        color: var(--red);
+    }
+    .lyrics {
+        font-size: 1.2rem;
+        line-height: 1.8;
+        color: var(--text-main);
+        font-style: italic;
+    }
+
+    .video-container {
+        position: sticky;
+        top: 100px;
+    }
+    .youtube-embed {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+    }
+    .video-caption {
+        margin-top: 1rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-align: center;
+    }
+
+    .text-center { text-align: center; }
+
+    @media (max-width: 992px) {
+        .history-grid, .history-grid.reverse {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .anthem-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+</style>

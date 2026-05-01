@@ -7,52 +7,240 @@ const translatePath = useTranslatedPath(lang);
 ---
 
 <footer>
-    <div class="footer-logo">Pemuda <span>UMNO</span> Padang Rengas</div>
-    <div class="footer-sub">Bahagian Padang Rengas · Perak Darul Ridzuan</div>
-    <div class="footer-links">
-      <a href={translatePath('#tentang')}>{t('nav.tentang')}</a>
-      <a href={translatePath('#organisasi')}>{t('nav.organisasi')}</a>
-      <a href={translatePath('#direktori')}>{t('nav.direktori')}</a>
-      <a href={translatePath('#acara')}>{t('nav.acara')}</a>
-      <a href={translatePath('#suara')}>{t('nav.suara')}</a>
-      <a href="https://instagram.com" target="_blank">Instagram</a>
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Column 1: Brand & Socials -->
+            <div class="footer-col brand">
+                <div class="footer-logo">Pemuda <span>UMNO</span> Padang Rengas</div>
+                <p class="footer-description">Bergerak Berbakti demi agama, bangsa dan tanah air. Memperkasakan belia di Padang Rengas.</p>
+                <div class="social-links">
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" aria-label="TikTok">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 2: Sitemap -->
+            <div class="footer-col">
+                <h3>Sitemap</h3>
+                <ul class="footer-nav">
+                    <li><a href={translatePath('/')}>Laman Utama</a></li>
+                    <li><a href={translatePath('/tentang')}>{t('nav.tentang')}</a></li>
+                    <li><a href={translatePath('/direktori')}>{t('nav.direktori')}</a></li>
+                    <li><a href={translatePath('/pautan')}>{t('nav.pautan')}</a></li>
+                    <li><a href={translatePath('/artikel')}>{t('nav.artikel')}</a></li>
+                    <li><a href={translatePath('/faq')}>Soalan Lazim (FAQ)</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Contact -->
+            <div class="footer-col">
+                <h3>Hubungi Kami</h3>
+                <div class="contact-info">
+                    <a href="https://maps.google.com/?q=56, Jalan Industri MIEL 1, Taman Perindustrian IKS 33010 Kuala Kangsar, Perak" target="_blank" class="contact-item">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </div>
+                        <div>
+                            <strong class="contact-title">Pejabat UMNO Bahagian Padang Rengas</strong>
+                            <span>56, Jalan Industri MIEL 1, Taman Perindustrian IKS 33010 Kuala Kangsar, Perak</span>
+                        </div>
+                    </a>
+                    <a href="mailto:pemudapadangrengas@gmail.com" class="contact-item">
+                        <div class="icon-box">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        </div>
+                        <span>pemudapadangrengas@gmail.com</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-copy">© 2026 PEMUDA UMNO BAHAGIAN PADANG RENGAS · LAMAN WEB RASMI</div>
+            <div class="footer-status">
+                Padang Rengas · Perak Darul Ridzuan
+                <svg class="perak-flag-icon" viewBox="0 0 60 40" width="18" height="12">
+                    <rect width="60" height="40" fill="#000000"/>
+                    <rect width="60" height="26.66" fill="#fcd116"/>
+                    <rect width="60" height="13.33" fill="#ffffff"/>
+                    <rect width="60" height="40" fill="none" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+                </svg>
+            </div>
+        </div>
     </div>
-    <div class="footer-copy">© 2026 PEMUDA UMNO BAHAGIAN PADANG RENGAS · LAMAN WEB RASMI</div>
 </footer>
 
 <style>
     footer {
-      background: var(--offblack);
-      border-top: 1px solid var(--line);
-      padding: 3rem 2.5rem;
-      text-align: center;
+        background: var(--bg-secondary);
+        border-top: 1px solid var(--line);
+        padding: 5rem 0 3rem;
     }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.5fr;
+        gap: 4rem;
+        margin-bottom: 5rem;
+    }
+
+    .footer-col h3 {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        color: var(--text-main);
+    }
+
     .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        color: var(--text-main);
     }
     .footer-logo span { color: var(--red); }
-    .footer-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      flex-wrap: wrap;
-      margin-bottom: 1.5rem;
+
+    .footer-description {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        max-width: 320px;
     }
-    .footer-links a:hover { color: var(--white); }
+
+    .social-links {
+        display: flex;
+        gap: 1rem;
+    }
+    .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text-main);
+        transition: all 0.2s;
+    }
+    .social-links a:hover {
+        background: var(--red);
+        color: var(--white);
+        border-color: var(--red);
+        transform: translateY(-3px);
+    }
+
+    .footer-nav {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .footer-nav li { margin-bottom: 0.8rem; }
+    .footer-nav a {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--red); }
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .contact-item {
+        display: flex;
+        gap: 1rem;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--red); }
+    
+    .contact-title {
+        display: block;
+        color: var(--text-main);
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+    }
+    .contact-item:hover .contact-title { color: var(--red); }
+    
+    .icon-box {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(227, 24, 55, 0.05);
+        color: var(--red);
+        border-radius: 8px;
+    }
+
+    .footer-bottom {
+        padding-top: 3rem;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
     .footer-copy {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: rgba(247,245,242,0.25);
-      letter-spacing: 0.08em;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        opacity: 0.6;
     }
+
+    .footer-status {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .perak-flag-icon {
+        height: 12px;
+        width: 18px;
+        flex-shrink: 0;
+        border-radius: 2px;
+        box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+    }
+
+    @media (max-width: 1024px) {
+        .footer-grid { gap: 2rem; }
+    }
+
     @media (max-width: 768px) {
-        footer { padding: 3rem 1.2rem; }
-        .footer-links { gap: 1rem; }
+        footer { padding: 4rem 1.2rem 3rem; }
+        .footer-grid {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            text-align: center;
+        }
+        .footer-description { margin-left: auto; margin-right: auto; }
+        .social-links { justify-content: center; }
+        .contact-item { justify-content: center; text-align: left; }
+        .footer-bottom {
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: center;
+        }
     }
 </style>

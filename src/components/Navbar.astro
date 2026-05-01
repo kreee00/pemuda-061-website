@@ -8,10 +8,11 @@ const translatePath = useTranslatedPath(lang);
 ---
 
 <nav>
-  <div class="nav-logo">
-    <div class="nav-badge">PU</div>
+  <a href={translatePath('/')} class="nav-logo">
+    <img src="/pemuda-061-website/images/logo/umno-logo.png" alt="Logo UMNO"
+     class="nav-logo-img" />
     <span class="logo-text">Pemuda UMNO Padang Rengas</span>
-  </div>
+  </a>
 
   <!-- Mobile Toggle -->
   <button class="mobile-toggle" aria-label="Toggle Menu">
@@ -22,10 +23,9 @@ const translatePath = useTranslatedPath(lang);
 
   <div class="nav-menu">
     <ul class="nav-links">
-      <li><a href={translatePath('/')}>{t('nav.tentang')}</a></li>
-      <li><a href={translatePath('/#organisasi')}>{t('nav.organisasi')}</a></li>
-      <li><a href={translatePath('/peluang')}>Peluang</a></li>
-      <li><a href={translatePath('/sumbangan')}>Sumbangan</a></li>
+      <li><a href={translatePath('/tentang')}>{t('nav.tentang')}</a></li>
+      <li><a href={translatePath('/direktori')}>{t('nav.direktori')}</a></li>
+      <li><a href={translatePath('/pautan')}>{t('nav.pautan')}</a></li>
       <li><a href={translatePath('/artikel')}>{t('nav.artikel')}</a></li>
       <li><a href={translatePath('/faq')}>FAQ</a></li>
       <li><a href={translatePath('/#suara')} class="nav-cta">{t('nav.suara')}</a></li>
@@ -54,8 +54,8 @@ const translatePath = useTranslatedPath(lang);
       justify-content: space-between;
       padding: 0 2.5rem;
       height: 72px;
-      background: rgba(13,13,13,0.85);
-      backdrop-filter: blur(20px);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--line);
     }
     .nav-logo {
@@ -63,20 +63,14 @@ const translatePath = useTranslatedPath(lang);
       align-items: center;
       gap: 0.75rem;
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 1.1rem;
       font-weight: 700;
+      color: var(--text-main);
     }
-    .nav-badge {
-      width: 32px; height: 32px;
-      background: var(--red);
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-family: var(--font-mono);
-      font-weight: 500;
-      color: #fff;
+    .nav-logo-img {
+      width: 36px;
+      height: auto;
+      object-fit: contain;
     }
     .nav-menu {
         display: flex;
@@ -85,87 +79,86 @@ const translatePath = useTranslatedPath(lang);
     }
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 1.8rem;
       list-style: none;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: -0.01em;
     }
     .nav-links a {
-      color: var(--muted);
+      color: var(--text-muted);
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover { color: var(--red); }
     .nav-cta {
       background: var(--red);
       color: #fff !important;
-      padding: 0.5rem 1.2rem;
-      border-radius: 4px;
+      padding: 0.5rem 1rem;
+      border-radius: 980px;
       font-weight: 600;
     }
 
     .lang-switcher {
         position: relative;
-        padding-bottom: 10px; /* Bridge for hover area */
-        margin-bottom: -10px;
     }
     .lang-btn {
-        background: transparent;
-        border: 1px solid var(--line);
-        color: var(--white);
-        padding: 0.3rem 0.6rem;
-        border-radius: 4px;
-        font-size: 0.7rem;
+        background: var(--bg-secondary);
+        border: none;
+        color: var(--text-main);
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-size: 0.75rem;
         cursor: pointer;
+        font-weight: 600;
         font-family: var(--font-mono);
     }
     .lang-dropdown {
         position: absolute;
-        top: 100%;
+        top: calc(100% + 8px);
         right: 0;
-        background: var(--offblack);
+        background: var(--white);
         border: 1px solid var(--line);
-        border-radius: 4px;
+        border-radius: 12px;
         display: flex;
         flex-direction: column;
-        min-width: 140px;
-        margin-top: 5px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        min-width: 160px;
+        box-shadow: var(--shadow);
         opacity: 0;
         visibility: hidden;
         transform: translateY(10px);
-        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
-        transition-delay: 0.1s;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow: hidden;
     }
     .lang-switcher:hover .lang-dropdown {
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
-        transition-delay: 0s;
     }
     .lang-dropdown a {
-        padding: 0.7rem 1rem;
-        font-size: 0.8rem;
-        color: var(--muted);
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+        color: var(--text-main);
+        transition: background 0.2s;
     }
     .lang-dropdown a:hover {
-        background: var(--charcoal);
-        color: var(--white);
+        background: var(--bg-secondary);
+        color: var(--red);
     }
 
     .mobile-toggle {
         display: none;
         flex-direction: column;
-        gap: 6px;
+        gap: 5px;
         background: none;
         border: none;
         cursor: pointer;
+        padding: 8px;
     }
     .mobile-toggle .bar {
-        width: 24px;
-        height: 1px;
-        background: var(--white);
+        width: 22px;
+        height: 2px;
+        background: var(--text-main);
+        border-radius: 10px;
         transition: 0.3s;
     }
 
@@ -176,11 +169,11 @@ const translatePath = useTranslatedPath(lang);
             left: 0;
             width: 100%;
             height: calc(100vh - 72px);
-            background: var(--black);
+            background: var(--white);
             flex-direction: column;
             padding: 3rem 1.5rem;
             transform: translateX(100%);
-            transition: 0.4s ease-in-out;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 999;
             gap: 2rem;
         }
@@ -192,11 +185,12 @@ const translatePath = useTranslatedPath(lang);
             align-items: center;
             text-align: center;
             width: 100%;
+            gap: 1.5rem;
         }
         .nav-links li { width: 100%; }
-        .nav-links a { font-size: 1.2rem; padding: 1rem; display: block; }
+        .nav-links a { font-size: 1.4rem; font-weight: 600; padding: 0.5rem; display: block; color: var(--text-main); }
         .mobile-toggle { display: flex; }
-        .logo-text { font-size: 0.85rem; }
+        .logo-text { font-size: 0.9rem; }
         nav { padding: 0 1.2rem; }
     }
 </style>

@@ -62,97 +62,108 @@ const FORM_URL = "https://forms.google.com/your-form-id-here";
 </section>
 
 <style>
-    #suara { background: var(--offblack); padding: 6rem 2.5rem; }
-    .section-inner { max-width: 1100px; margin: 0 auto; }
+    #suara { background: var(--bg-primary); padding: 8rem 2.5rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
     .section-tag {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--red);
-      margin-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
     }
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 1.2rem;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
     }
     .section-lead {
-      color: var(--muted);
-      max-width: 620px;
-      font-size: 1rem;
-      margin-bottom: 3rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      font-size: 1.1rem;
+      margin-bottom: 4rem;
     }
     .suara-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      gap: 5rem;
       align-items: start;
     }
     .qr-block {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.2rem;
+      gap: 1.5rem;
+      background: var(--bg-secondary);
+      padding: 3rem;
+      border-radius: 24px;
+      border: 1px solid var(--line);
     }
     .qr-frame {
       background: var(--white);
-      padding: 1.2rem;
-      border-radius: 12px;
+      padding: 1.5rem;
+      border-radius: 16px;
       display: inline-block;
+      box-shadow: var(--shadow);
     }
     .qr-label {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--text-muted);
       text-align: center;
+      font-weight: 600;
     }
     .form-cta-block {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 2rem;
     }
     .form-feature {
       display: flex;
-      gap: 1rem;
+      gap: 1.25rem;
       align-items: flex-start;
     }
     .form-feature-icon {
-      width: 36px; height: 36px;
-      background: var(--red-glow);
-      border: 1px solid rgba(204,0,1,0.3);
-      border-radius: 6px;
+      width: 44px; height: 44px;
+      background: var(--red-light);
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      font-size: 1.25rem;
       flex-shrink: 0;
     }
-    .form-feature-text strong { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
-    .form-feature-text p { font-size: 0.82rem; color: var(--muted); }
+    .form-feature-text strong { display: block; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--text-main); }
+    .form-feature-text p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; }
     .btn-form {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.75rem;
       background: var(--red);
       color: #fff;
-      padding: 1rem 2rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background 0.2s, transform 0.15s;
-      margin-top: 0.5rem;
+      padding: 1.2rem 2.5rem;
+      border-radius: 980px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(204,0,1,0.2);
     }
-    .btn-form:hover { background: var(--red-dark); transform: translateY(-1px); }
-    .btn-form svg { width: 18px; height: 18px; }
+    .btn-form:hover { 
+      background: var(--red-dark); 
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(204,0,1,0.3);
+    }
+    .btn-form svg { width: 20px; height: 20px; }
 
-    @media (max-width: 768px) {
-      #suara { padding: 4rem 1.2rem; }
-      .suara-grid { grid-template-columns: 1fr; }
+    @media (max-width: 992px) {
+      #suara { padding: 5rem 1.2rem; }
+      .suara-grid { grid-template-columns: 1fr; gap: 3rem; }
     }
 </style>
 
@@ -166,8 +177,8 @@ const FORM_URL = "https://forms.google.com/your-form-id-here";
             text: url,
             width: 200,
             height: 200,
-            colorDark: "#0D0D0D",
-            colorLight: "#F7F5F2",
+            colorDark: "#1D1D1F",
+            colorLight: "#FFFFFF",
             correctLevel: QRCode.CorrectLevel.H,
         });
     }

@@ -1,7 +1,12 @@
 import { ui, defaultLang } from './ui';
 
 export function getLangFromUrl(url: URL) {
-  const [, lang] = url.pathname.split('/');
+  const base = import.meta.env.BASE_URL.replace(/\/$/, ''); // Remove trailing slash
+  const pathname = url.pathname.startsWith(base) 
+    ? url.pathname.replace(base, '') 
+    : url.pathname;
+    
+  const [, lang] = pathname.split('/');
   if (lang in ui) return lang as keyof typeof ui;
   return defaultLang;
 }

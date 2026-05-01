@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const businesses = [
+  { 
+    name: "Warung Warisan Miah Puad", 
+    category: "Makanan & Minuman", 
+    address: "Pekan Padang Rengas, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=400",
+    phone: "60125145788",
+    email: "",
+    hours: "Isnin - Ahad: 7:00 AM - 6:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Warung+Warisan+Miah+Puad+Padang+Rengas"
+  },
+  { 
+    name: "Warung Pak Din (Ikan Bakar)", 
+    category: "Makanan & Minuman", 
+    address: "Kampung Padang Rengas, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=400",
+    phone: "",
+    email: "",
+    hours: "Isnin - Ahad: 11:00 AM - 4:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Warung+Pak+Din+Ikan+Bakar+Padang+Rengas"
+  },
+  { 
+    name: "Petronas Padang Rengas", 
+    category: "Perkhidmatan", 
+    address: "Jalan Kuala Kangsar, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1565011523534-747a8601f10a?auto=format&fit=crop&q=80&w=400",
+    phone: "",
+    email: "",
+    hours: "24 Jam",
+    maps: "https://www.google.com/maps/search/?api=1&query=Petronas+Padang+Rengas"
+  },
+  { 
+    name: "Nasi Kandar Arshad", 
+    category: "Makanan & Minuman", 
+    address: "Stesen Keretapi Padang Rengas, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1626777553755-90085a53e4b0?auto=format&fit=crop&q=80&w=400",
+    phone: "60125145788",
+    email: "",
+    hours: "Isnin - Ahad: 7:00 AM - 9:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Nasi+Kandar+Arshad+Padang+Rengas"
+  },
+  { 
+    name: "Homestay Padang Rengas", 
+    category: "Pelancongan", 
+    address: "Kampung Padang, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=400",
+    phone: "60123456782",
+    email: "info@homestaypr.com",
+    hours: "Check-in: 2:00 PM | Check-out: 12:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Homestay+Padang+Rengas"
+  },
+  { 
+    name: "Mee Rebus Ramli", 
+    category: "Makanan & Minuman", 
+    address: "Pekan Padang Rengas, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1610614819513-58e34989848b?auto=format&fit=crop&q=80&w=400",
+    phone: "6055472026",
+    email: "",
+    hours: "Selasa - Ahad: 8:00 AM - 6:00 PM (Isnin Tutup)",
+    maps: "https://www.google.com/maps/search/?api=1&query=Mee+Rebus+Ramli+Padang+Rengas"
+  },
+  { 
+    name: "Pasar Awam Padang Rengas", 
+    category: "Pasaran & Runcit", 
+    address: "Pekan Padang Rengas, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&q=80&w=400",
+    phone: "",
+    email: "",
+    hours: "Setiap Hari: 6:00 AM - 12:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Pasar+Awam+Padang+Rengas"
+  },
+  { 
+    name: "Pos Malaysia Padang Rengas", 
+    category: "Perkhidmatan", 
+    address: "Pekan Padang Rengas, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&q=80&w=400",
+    phone: "6057584222",
+    email: "care@pos.com.my",
+    hours: "Isnin - Jumaat: 8:30 AM - 5:30 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Pos+Malaysia+Padang+Rengas"
+  },
+  { 
+    name: "Cendol Padang Rengas", 
+    category: "Makanan & Minuman", 
+    address: "Jalan Besar, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1588675515252-03e582e0e024?auto=format&fit=crop&q=80&w=400",
+    phone: "",
+    email: "",
+    hours: "Setiap Hari: 11:00 AM - 6:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Cendol+Padang+Rengas"
+  },
+  { 
+    name: "KTM Padang Rengas", 
+    category: "Pengangkutan", 
+    address: "Stesen KTM Padang Rengas, 33700 Padang Rengas",
+    image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&q=80&w=400",
+    phone: "",
+    email: "",
+    hours: "Mengikut Jadual Tren",
+    maps: "https://www.google.com/maps/search/?api=1&query=KTM+Padang+Rengas"
+  }
+];
+
+const publicServices = [
+  {
+    name: "Klinik Kesihatan Padang Rengas",
+    category: "Kesihatan",
+    address: "Pekan Padang Rengas, 33700 Padang Rengas",
+    phone: "6057584355",
+    type: "Kerajaan",
+    hours: "Isnin - Jumaat: 8:00 AM - 5:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Klinik+Kesihatan+Padang+Rengas"
+  },
+  {
+    name: "NADI Padang Rengas",
+    category: "Digital & Komuniti",
+    address: "Lot 126 A, Jalan Hj. Hashim Shah, Kampung Mesjid",
+    phone: "60126251254",
+    type: "ICT",
+    hours: "Setiap Hari: 9:00 AM - 6:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=NADI+Padang+Rengas"
+  },
+  {
+    name: "Pejabat Penghulu Mukim Buaia",
+    category: "Pentadbiran",
+    address: "Pekan Padang Rengas, 33700 Padang Rengas",
+    phone: "6057583871",
+    type: "Kerajaan",
+    hours: "Isnin - Jumaat: 8:00 AM - 5:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Pejabat+Penghulu+Mukim+Buaia"
+  },
+  {
+    name: "SMK Tun Perak",
+    category: "Pendidikan",
+    address: "Jalan Besar, 33700 Padang Rengas",
+    phone: "6057584252",
+    type: "Sekolah",
+    hours: "Waktu Persekolahan",
+    maps: "https://www.google.com/maps/search/?api=1&query=SMK+Tun+Perak+Padang+Rengas"
+  },
+  {
+    name: "Balai Polis Padang Rengas",
+    category: "Keselamatan",
+    address: "Kampung Padang Rengas, 33700 Padang Rengas",
+    phone: "6057584222",
+    type: "Polis",
+    hours: "24 Jam",
+    maps: "https://www.google.com/maps/search/?api=1&query=Balai+Polis+Padang+Rengas"
+  }
+];
+---
+
+<BaseLayout title={`Direktori Komuniti - ${t('hero.title')}`} lang={lang}>
+    <Navbar />
+    <main>
+        <section class="direktori-hero">
+            <div class="container">
+                <p class="section-tag reveal">COMMUNITY DIRECTORY</p>
+                <h1 class="reveal">Direktori Komuniti <br/><span>Padang Rengas</span></h1>
+                <p class="lead reveal">Pusat sehenti untuk maklumat perniagaan, perkhidmatan awam, dan kemudahan di sekitar kita.</p>
+            </div>
+        </section>
+
+        <section class="direktori-grid-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Perniagaan & Kedai Tempatan</h2>
+                    <p>Sokong usahawan tempatan kita.</p>
+                </div>
+                
+                <div class="filter-bar reveal">
+                    <button class="filter-btn active">Semua</button>
+                    <button class="filter-btn">Makanan</button>
+                    <button class="filter-btn">Perkhidmatan</button>
+                    <button class="filter-btn">Pelancongan</button>
+                </div>
+
+                <div class="direktori-grid">
+                    {businesses.map(b => (
+                        <div class="business-card reveal" data-category={b.category}>
+                            <div class="card-image">
+                                <img src={b.image} alt={b.name} />
+                                <span class="category-badge">{b.category}</span>
+                            </div>
+                            <div class="card-content">
+                                <h3>{b.name}</h3>
+                                <p class="address">{b.address}</p>
+                                
+                                <div class="info-details">
+                                    <div class="info-row">
+                                        <span class="info-label">Waktu Operasi:</span>
+                                        <span class="info-value">{b.hours}</span>
+                                    </div>
+                                    <div class="action-buttons">
+                                        {b.maps && <a href={b.maps} target="_blank" class="action-btn maps">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                            Peta
+                                        </a>}
+                                        {b.phone && <a href={`tel:${b.phone}`} class="action-btn call">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                            Call
+                                        </a>}
+                                        {b.phone && <a href={`https://wa.me/${b.phone}`} target="_blank" class="action-btn wa">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                            WA
+                                        </a>}
+                                        {b.email && <a href={`mailto:${b.email}`} class="action-btn email">
+                                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                            Email
+                                        </a>}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section class="amenities-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Kemudahan Awam & Utiliti</h2>
+                    <p>Perkhidmatan penting untuk penduduk Padang Rengas.</p>
+                </div>
+
+                <div class="amenities-grid">
+                    {publicServices.map(s => (
+                        <div class="amenity-item reveal">
+                            <div class="amenity-info">
+                                <span class="type-tag">{s.type}</span>
+                                <h3>{s.name}</h3>
+                                <p>{s.address}</p>
+                                <p class="service-hours">Waktu: {s.hours}</p>
+                            </div>
+                            <div class="amenity-action">
+                                <div class="amenity-btns">
+                                    <a href={s.maps} target="_blank" class="mini-btn maps">Peta</a>
+                                    <a href={`tel:${s.phone}`} class="mini-btn call">Hubungi</a>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<script>
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.business-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.textContent?.trim();
+            cards.forEach(card => {
+                const category = (card as HTMLElement).dataset.category;
+                if (filter === 'Semua' || category?.includes(filter || '')) {
+                    (card as HTMLElement).style.display = 'block';
+                } else {
+                    (card as HTMLElement).style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+
+<style>
+    .direktori-hero {
+        padding: 10rem 0 6rem;
+        background: var(--bg-secondary);
+        text-align: center;
+    }
+    .direktori-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+    }
+    .direktori-hero h1 span { color: var(--red); }
+    .direktori-hero .lead { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+    .direktori-grid-section { padding: 6rem 0; }
+    
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header h2 { font-size: 2.2rem; font-family: var(--font-display); font-weight: 800; margin-bottom: 0.5rem; }
+    .section-header p { color: var(--text-muted); }
+
+    .filter-bar {
+        display: flex;
+        gap: 0.8rem;
+        justify-content: center;
+        margin-bottom: 4rem;
+        flex-wrap: wrap;
+    }
+    .filter-btn {
+        background: var(--white);
+        border: 1px solid var(--line);
+        padding: 0.5rem 1.2rem;
+        border-radius: 100px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+    .filter-btn.active { background: var(--text-main); color: var(--white); border-color: var(--text-main); }
+
+    .direktori-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+
+    .business-card {
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .business-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+
+    .card-image { height: 180px; position: relative; }
+    .card-image img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .category-badge {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        background: rgba(255,255,255,0.9);
+        padding: 0.3rem 0.8rem;
+        border-radius: 100px;
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .card-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+    h3 { font-size: 1.25rem; margin-bottom: 0.5rem; font-weight: 700; line-height: 1.3; }
+    .address { color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; margin-bottom: 1.2rem; }
+
+    .info-details { margin-top: auto; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .info-label { display: block; font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.2rem; }
+    .info-value { font-size: 0.9rem; color: var(--text-main); font-weight: 600; display: block; margin-bottom: 1.2rem; }
+
+    .action-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .action-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.6rem;
+        border-radius: 8px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        transition: all 0.2s;
+        border: 1px solid var(--line);
+    }
+    .action-btn.maps { background: #4285F4; color: white; border-color: #4285F4; }
+    .action-btn.wa { background: #25D366; color: white; border-color: #25D366; }
+    .action-btn.call { background: var(--bg-secondary); color: var(--text-main); }
+    .action-btn.email { background: #EA4335; color: white; border-color: #EA4335; }
+
+    .amenities-section { background: #fcfcfc; padding: 6rem 0 10rem; }
+    .amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+    .amenity-item { background: var(--white); padding: 1.8rem; border-radius: 16px; border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+    .amenity-item:hover { border-color: var(--text-main); }
+    
+    .type-tag { font-size: 0.65rem; font-weight: 800; color: var(--red); background: rgba(227, 24, 55, 0.1); padding: 0.2rem 0.6rem; border-radius: 100px; margin-bottom: 0.5rem; display: inline-block; text-transform: uppercase; }
+    .amenity-info h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .amenity-info p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+    .service-hours { margin-top: 0.4rem !important; font-weight: 600; color: var(--text-main) !important; }
+    
+    .amenity-btns { display: flex; flex-direction: column; gap: 0.4rem; }
+    .mini-btn { font-size: 0.75rem; font-weight: 700; padding: 0.5rem 1rem; border-radius: 6px; text-align: center; border: 1px solid var(--line); min-width: 80px; }
+    .mini-btn.call { background: var(--text-main); color: white; border-color: var(--text-main); }
+
+    @media (max-width: 768px) {
+        .direktori-hero { padding: 8rem 0 4rem; }
+        .amenities-grid { grid-template-columns: 1fr; }
+        .amenity-item { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+        .amenity-btns { flex-direction: row; width: 100%; }
+        .mini-btn { flex: 1; }
+    }
+</style>

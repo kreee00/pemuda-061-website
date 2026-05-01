@@ -8,7 +8,7 @@ const articles = defineCollection({
     pubDate: z.date(),
     author: z.string(),
     image: z.string().optional(),
-    lang: z.enum(['ms', 'en', 'zh', 'ta']).default('ms'),
+    lang: z.enum(['ms', 'en']).default('ms'),
   }),
 });
 
@@ -19,7 +19,7 @@ const scholarships = defineCollection({
     provider: z.string(),
     deadline: z.string(),
     link: z.string(),
-    lang: z.enum(['ms', 'en', 'zh', 'ta']).default('ms'),
+    lang: z.enum(['ms', 'en']).default('ms'),
   }),
 });
 
@@ -28,7 +28,7 @@ const faq = defineCollection({
     schema: z.object({
         question: z.string(),
         order: z.number(),
-        lang: z.enum(['ms', 'en', 'zh', 'ta']).default('ms'),
+        lang: z.enum(['ms', 'en']).default('ms'),
     }),
 });
 
@@ -39,7 +39,7 @@ const achievements = defineCollection({
         date: z.string(),
         description: z.string(),
         image: z.string().optional(),
-        lang: z.enum(['ms', 'en', 'zh', 'ta']).default('ms'),
+        lang: z.enum(['ms', 'en']).default('ms'),
     }),
 });
 

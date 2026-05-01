@@ -4,17 +4,23 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
 const { frontmatter } = Astro.props;
+const coverImage = frontmatter.image || '/pemuda-061-website/images/logo/umno-logo.png'; // Placeholder fallback
 ---
 
 <BaseLayout title={frontmatter.title} lang={frontmatter.lang}>
     <Navbar />
     <article class="article-container">
-        <header class="article-header">
-            <p class="article-meta">{frontmatter.pubDate.toLocaleDateString()} · {frontmatter.author}</p>
-            <h1>{frontmatter.title}</h1>
-            <p class="article-desc">{frontmatter.description}</p>
+        <header class="article-header reveal">
+            <div class="article-cover">
+                <img src={coverImage} alt={frontmatter.title} />
+            </div>
+            <div class="header-content">
+                <p class="article-meta">{frontmatter.pubDate.toLocaleDateString()} · {frontmatter.author}</p>
+                <h1>{frontmatter.title}</h1>
+                <p class="article-desc">{frontmatter.description}</p>
+            </div>
         </header>
-        <div class="article-content">
+        <div class="article-content reveal">
             <slot />
         </div>
     </article>
@@ -23,50 +29,83 @@ const { frontmatter } = Astro.props;
 
 <style is:global>
     .article-container {
-        max-width: 800px;
+        max-width: 900px;
         margin: 0 auto;
         padding: 8rem 1.5rem 5rem;
     }
     .article-header {
+        margin-bottom: 4rem;
+    }
+    .article-cover {
+        width: 100%;
+        aspect-ratio: 21 / 9;
+        border-radius: 24px;
+        overflow: hidden;
         margin-bottom: 3rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+    }
+    .article-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .header-content {
+        max-width: 700px;
+        margin: 0 auto;
         text-align: center;
     }
     .article-meta {
         font-family: var(--font-mono);
-        font-size: 0.8rem;
+        font-size: 0.85rem;
         color: var(--red);
         text-transform: uppercase;
         letter-spacing: 0.1em;
-        margin-bottom: 1rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
     }
     .article-header h1 {
         font-family: var(--font-display);
-        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-size: clamp(2.2rem, 5vw, 4rem);
         line-height: 1.1;
         margin-bottom: 1.5rem;
+        color: var(--text-main);
+        font-weight: 800;
+        letter-spacing: -0.02em;
     }
     .article-desc {
-        color: var(--muted);
-        font-size: 1.1rem;
+        color: var(--text-muted);
+        font-size: 1.25rem;
+        line-height: 1.5;
+        font-weight: 500;
     }
     .article-content {
         line-height: 1.8;
-        font-size: 1.05rem;
-        color: rgba(247,245,242,0.9);
+        font-size: 1.15rem;
+        color: var(--text-main);
+        max-width: 700px;
+        margin: 0 auto;
     }
     .article-content h2 {
         font-family: var(--font-display);
-        margin: 2.5rem 0 1rem;
-        color: var(--white);
+        margin: 3rem 0 1.5rem;
+        color: var(--text-main);
+        font-size: 2rem;
+        font-weight: 700;
     }
     .article-content p {
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.8rem;
     }
-    .article-content ul {
-        margin-bottom: 1.5rem;
-        padding-left: 1.5rem;
+    .article-content ul, .article-content ol {
+        margin-bottom: 1.8rem;
+        padding-left: 2rem;
     }
     .article-content li {
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.8rem;
+    }
+    .article-content img {
+        border-radius: 16px;
+        margin: 2rem 0;
+        border: 1px solid var(--line);
     }
 </style>
