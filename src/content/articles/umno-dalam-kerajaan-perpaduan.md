@@ -5,7 +5,7 @@ pubDate: 2026-05-02
 author: Admin
 lang: ms
 tags: [Politik]
-image: /pemuda-061-website/public/images/umdap-article/pas-dap-unity.jpg
+image: /pemuda-061-website/images/umdap-article/pas-dap-unity.jpg
 ---
 
 ## Pendahuluan: Soalan yang Selalu Dilempar
