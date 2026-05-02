@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { useTranslations } from '../../i18n/utils';
+import { ui } from '../../i18n/ui';
+import { publicServices as svcData, links as linkData, youthOpportunities as youthData } from '../../data/directory';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang as keyof typeof ui);
+
+const publicServices = svcData[lang as keyof typeof svcData] || svcData.en;
+const links = linkData[lang as keyof typeof linkData] || linkData.en;
+const youthOpportunities = youthData[lang as keyof typeof youthData] || youthData.en;
+---
+
+<BaseLayout title={`${t('page.direktori.title')} - ${t('hero.title')}`} lang={lang}>
+    <Navbar />
+    <main>
+        <section class="direktori-hero">
+            <div class="container">
+                <p class="section-tag reveal">{t('page.direktori.tag')}</p>
+                <h1 class="reveal">{t('page.direktori.title')} <br/><span>Padang Rengas</span></h1>
+                <p class="lead reveal">{t('page.direktori.lead')}</p>
+            </div>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section class="quick-links-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>{t('page.pautan.title')}</h2>
+                    <p>{t('page.pautan.lead')}</p>
+                </div>
+                <div class="pautan-grid">
+                    {links.map(group => (
+                        <div class="pautan-group reveal">
+                            <h3 class="group-title">{group.category}</h3>
+                            <div class="links-list">
+                                {group.items.map(link => (
+                                    <a href={link.url} target="_blank" class="link-item">
+                                        <div class="link-info">
+                                            <span class="link-name">{link.name}</span>
+                                            <span class="link-desc">{link.desc}</span>
+                                        </div>
+                                        <div class="link-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                        </div>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Youth Opportunities Section -->
+        <section class="opportunities-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>{t('page.direktori.opportunities.title')}</h2>
+                    <p>{t('page.direktori.opportunities.sub')}</p>
+                </div>
+                <div class="pautan-grid">
+                    {youthOpportunities.map(group => (
+                        <div class="pautan-group reveal">
+                            <h3 class="group-title">{group.category}</h3>
+                            <div class="links-list">
+                                {group.items.map(link => (
+                                    <a href={link.url} target="_blank" class="link-item">
+                                        <div class="link-info">
+                                            <span class="link-name">{link.name}</span>
+                                            <span class="link-desc">{link.desc}</span>
+                                        </div>
+                                        <div class="link-icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                        </div>
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Public Facilities Section -->
+        <section class="amenities-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>{t('page.direktori.amenities.title')}</h2>
+                    <p>{t('page.direktori.amenities.sub')}</p>
+                </div>
+
+                <div class="amenities-grid">
+                    {publicServices.map(s => (
+                        <div class="amenity-item reveal">
+                            <div class="amenity-info">
+                                <span class="type-tag">{s.type}</span>
+                                <h3>{s.name}</h3>
+                                <p>{s.address}</p>
+                                <p class="service-hours">Hours: {s.hours}</p>
+                            </div>
+                            <div class="amenity-action">
+                                <div class="amenity-btns">
+                                    <a href={s.maps} target="_blank" class="mini-btn maps">Map</a>
+                                    <a href={`tel:${s.phone}`} class="mini-btn call">Contact</a>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .direktori-hero {
+        padding: 10rem 0 6rem;
+        background: var(--bg-secondary);
+        text-align: center;
+    }
+    .direktori-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+    }
+    .direktori-hero h1 span { color: var(--red); }
+    .direktori-hero .lead { color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 1.1rem; }
+
+    .quick-links-section, .opportunities-section { padding: 6rem 0; border-bottom: 1px solid var(--line); }
+    .opportunities-section { background: var(--bg-secondary); }
+    
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header h2 { font-size: 2.2rem; font-family: var(--font-display); font-weight: 800; margin-bottom: 0.5rem; color: var(--text-main); }
+    .section-header p { color: var(--text-muted); }
+
+    .pautan-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2.5rem;
+    }
+
+    .group-title {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        margin-bottom: 1.5rem;
+        color: var(--text-main);
+        font-weight: 700;
+        padding-left: 1rem;
+        border-left: 4px solid var(--red);
+    }
+
+    .links-list { display: flex; flex-direction: column; gap: 0.8rem; }
+
+    .link-item {
+        background: var(--white);
+        border: 1px solid var(--line);
+        padding: 1rem 1.2rem;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.3s ease;
+        color: var(--text-main);
+    }
+
+    .link-item:hover {
+        border-color: var(--red);
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .link-info { display: flex; flex-direction: column; gap: 0.1rem; }
+    .link-name { font-weight: 700; font-size: 1rem; color: var(--text-main); }
+    .link-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .link-icon { color: var(--line); transition: color 0.2s; }
+    .link-item:hover .link-icon { color: var(--red); }
+
+    .amenities-section { background: var(--bg-primary); padding: 6rem 0 10rem; }
+    .amenities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+    .amenity-item { background: var(--bg-secondary); padding: 1.8rem; border-radius: 16px; border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+    .amenity-item:hover { border-color: var(--text-main); }
+    
+    .type-tag { font-size: 0.65rem; font-weight: 800; color: var(--red); background: rgba(227, 24, 55, 0.1); padding: 0.2rem 0.6rem; border-radius: 100px; margin-bottom: 0.5rem; display: inline-block; text-transform: uppercase; }
+    .amenity-info h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: var(--text-main); }
+    .amenity-info p { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+    
+    .amenity-btns { display: flex; flex-direction: column; gap: 0.4rem; }
+    .mini-btn { font-size: 0.75rem; font-weight: 700; padding: 0.5rem 1rem; border-radius: 6px; text-align: center; border: 1px solid var(--line); min-width: 80px; text-decoration: none; }
+    .mini-btn.maps { background: var(--white); color: var(--text-main); }
+    .mini-btn.call { background: var(--text-main); color: white; border-color: var(--text-main); }
+
+    @media (max-width: 768px) {
+        .amenities-grid { grid-template-columns: 1fr; }
+        .amenity-item { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+        .amenity-btns { flex-direction: row; width: 100%; }
+        .mini-btn { flex: 1; }
+        .pautan-grid { grid-template-columns: 1fr; }
+    }
+</style>
