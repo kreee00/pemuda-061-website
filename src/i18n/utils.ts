@@ -26,3 +26,16 @@ export function useTranslatedPath(lang: keyof typeof ui) {
     return finalPath || '/';
   }
 }
+
+export function getPathWithoutLang(url: URL) {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  let pathname = url.pathname.startsWith(base) 
+    ? url.pathname.replace(base, '') 
+    : url.pathname;
+    
+  const parts = pathname.split('/');
+  if (parts[1] in ui) {
+    return '/' + parts.slice(2).join('/');
+  }
+  return pathname;
+}
