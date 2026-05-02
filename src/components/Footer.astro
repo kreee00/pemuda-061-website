@@ -12,7 +12,7 @@ const translatePath = useTranslatedPath(lang);
             <!-- Column 1: Brand & Socials -->
             <div class="footer-col brand">
                 <div class="footer-logo">Pemuda <span>UMNO</span> Padang Rengas</div>
-                <p class="footer-description">Bergerak Berbakti demi agama, bangsa dan tanah air. Memperkasakan belia di Padang Rengas.</p>
+                <p class="footer-description">{t('footer.description')}</p>
                 <div class="social-links">
                     <a href="https://facebook.com" target="_blank" aria-label="Facebook">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
@@ -28,27 +28,27 @@ const translatePath = useTranslatedPath(lang);
 
             <!-- Column 2: Sitemap -->
             <div class="footer-col">
-                <h3>Sitemap</h3>
+                <h3>{t('footer.sitemap')}</h3>
                 <ul class="footer-nav">
-                    <li><a href={translatePath('/')}>Laman Utama</a></li>
+                    <li><a href={translatePath('/')}>{t('footer.home')}</a></li>
                     <li><a href={translatePath('/tentang')}>{t('nav.tentang')}</a></li>
                     <li><a href={translatePath('/direktori')}>{t('nav.direktori')}</a></li>
                     <li><a href={translatePath('/pautan')}>{t('nav.pautan')}</a></li>
                     <li><a href={translatePath('/artikel')}>{t('nav.artikel')}</a></li>
-                    <li><a href={translatePath('/faq')}>Soalan Lazim (FAQ)</a></li>
+                    <li><a href={translatePath('/faq')}>{t('page.faq.tag')}</a></li>
                 </ul>
             </div>
 
             <!-- Column 3: Contact -->
             <div class="footer-col">
-                <h3>Hubungi Kami</h3>
+                <h3>{t('footer.contact')}</h3>
                 <div class="contact-info">
                     <a href="https://maps.google.com/?q=56, Jalan Industri MIEL 1, Taman Perindustrian IKS 33010 Kuala Kangsar, Perak" target="_blank" class="contact-item">
                         <div class="icon-box">
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                         </div>
                         <div>
-                            <strong class="contact-title">Pejabat UMNO Bahagian Padang Rengas</strong>
+                            <strong class="contact-title">{t('footer.hq')}</strong>
                             <span>56, Jalan Industri MIEL 1, Taman Perindustrian IKS 33010 Kuala Kangsar, Perak</span>
                         </div>
                     </a>
@@ -63,7 +63,7 @@ const translatePath = useTranslatedPath(lang);
         </div>
 
         <div class="footer-bottom">
-            <div class="footer-copy">© 2026 PEMUDA UMNO BAHAGIAN PADANG RENGAS · LAMAN WEB RASMI</div>
+            <div class="footer-copy">{t('footer.copy')}</div>
             <div class="footer-status">
                 Padang Rengas · Perak Darul Ridzuan
                 <svg class="perak-flag-icon" viewBox="0 0 60 40" width="18" height="12">

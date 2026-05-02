@@ -2,12 +2,15 @@
 import BaseLayout from './BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 const { frontmatter } = Astro.props;
+const lang = frontmatter.lang || getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const coverImage = frontmatter.image || '/pemuda-061-website/images/logo/umno-logo.png'; // Placeholder fallback
 ---
 
-<BaseLayout title={frontmatter.title} lang={frontmatter.lang}>
+<BaseLayout title={frontmatter.title} lang={lang}>
     <Navbar />
     <article class="article-container">
         <header class="article-header reveal">
@@ -15,7 +18,7 @@ const coverImage = frontmatter.image || '/pemuda-061-website/images/logo/umno-lo
                 <img src={coverImage} alt={frontmatter.title} />
             </div>
             <div class="header-content">
-                <p class="article-meta">{frontmatter.pubDate.toLocaleDateString()} · {frontmatter.author}</p>
+                <p class="article-meta">{frontmatter.pubDate.toLocaleDateString()} · {t('article.by')} {frontmatter.author}</p>
                 <h1>{frontmatter.title}</h1>
                 <p class="article-desc">{frontmatter.description}</p>
             </div>
@@ -26,6 +29,46 @@ const coverImage = frontmatter.image || '/pemuda-061-website/images/logo/umno-lo
     </article>
     <Footer />
 </BaseLayout>
+
+<script>
+    // Add copy button to code blocks
+    function setupCopyButtons() {
+        const codeBlocks = document.querySelectorAll('pre');
+        
+        codeBlocks.forEach((block) => {
+            // Check if button already exists
+            if (block.querySelector('.copy-btn')) return;
+
+            block.style.position = 'relative';
+            const button = document.createElement('button');
+            button.className = 'copy-btn';
+            button.textContent = 'Copy';
+            
+            block.appendChild(button);
+
+            button.addEventListener('click', async () => {
+                const code = block.querySelector('code');
+                if (!code) return;
+                
+                try {
+                    await navigator.clipboard.writeText(code.innerText);
+                    button.textContent = 'Copied!';
+                    button.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        button.textContent = 'Copy';
+                        button.classList.remove('copied');
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy: ', err);
+                }
+            });
+        });
+    }
+
+    setupCopyButtons();
+    document.addEventListener('astro:after-swap', setupCopyButtons);
+</script>
 
 <style is:global>
     .article-container {
@@ -88,24 +131,159 @@ const coverImage = frontmatter.image || '/pemuda-061-website/images/logo/umno-lo
     }
     .article-content h2 {
         font-family: var(--font-display);
-        margin: 3rem 0 1.5rem;
+        margin: 3.5rem 0 1.5rem;
         color: var(--text-main);
-        font-size: 2rem;
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+    .article-content h3 {
+        font-family: var(--font-display);
+        margin: 2.5rem 0 1.2rem;
+        color: var(--text-main);
+        font-size: 1.6rem;
         font-weight: 700;
     }
     .article-content p {
         margin-bottom: 1.8rem;
     }
+
+    /* Basic Formatting */
+    .article-content strong {
+        font-weight: 700;
+        color: var(--text-main);
+    }
+    .article-content em {
+        font-style: italic;
+    }
+    .article-content del {
+        text-decoration: line-through;
+        opacity: 0.6;
+    }
+
+    /* Blockquotes */
+    .article-content blockquote {
+        border-left: 4px solid var(--red);
+        padding: 1rem 0 1rem 2rem;
+        margin: 2rem 0;
+        font-style: italic;
+        background: var(--bg-secondary);
+        border-radius: 0 16px 16px 0;
+        color: var(--text-muted);
+    }
+    .article-content blockquote p {
+        margin-bottom: 0;
+    }
+
+    /* Images with Shadows & Captions */
+    .article-content img {
+        width: 100%;
+        height: auto;
+        border-radius: 20px;
+        margin: 2.5rem 0 0.5rem;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        border: 1px solid var(--line);
+    }
+
+    /* Caption styling: looks for an italicized paragraph immediately after an image */
+    .article-content img + em,
+    .article-content img + p em {
+        display: block;
+        text-align: center;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    /* Code Blocks */
+    .article-content pre {
+        background: #1a1a1a;
+        color: #e0e0e0;
+        padding: 1.5rem;
+        border-radius: 16px;
+        margin: 2rem 0;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        border: 1px solid #333;
+        box-shadow: var(--shadow);
+    }
+    .article-content code {
+        font-family: var(--font-mono);
+        background: var(--bg-secondary);
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        font-size: 0.9em;
+    }
+    .article-content pre code {
+        background: none;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    /* Copy Button */
+    .copy-btn {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        padding: 0.3rem 0.75rem;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+    .copy-btn.copied {
+        background: var(--red);
+        border-color: var(--red);
+    }
+
+    /* Embed Containers (Videos/Music) */
+    .embed-container {
+        position: relative;
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 2.5rem 0;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        border: 1px solid var(--line);
+        background: var(--bg-secondary);
+    }
+    .embed-container.video {
+        padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+        height: 0;
+    }
+    .embed-container.video iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+    .embed-container.music {
+        height: auto;
+    }
+    .embed-container.music iframe {
+        width: 100%;
+        border: 0;
+        display: block;
+    }
+
     .article-content ul, .article-content ol {
         margin-bottom: 1.8rem;
         padding-left: 2rem;
     }
     .article-content li {
         margin-bottom: 0.8rem;
-    }
-    .article-content img {
-        border-radius: 16px;
-        margin: 2rem 0;
-        border: 1px solid var(--line);
     }
 </style>

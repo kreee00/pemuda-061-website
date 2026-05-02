@@ -1,10 +1,11 @@
 ---
-import { getLangFromUrl, useTranslations, useTranslatedPath } from '../i18n/utils';
+import { getLangFromUrl, useTranslations, useTranslatedPath, getPathWithoutLang } from '../i18n/utils';
 import { languages } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
+const currentPathWithoutLang = getPathWithoutLang(Astro.url);
 ---
 
 <nav>
@@ -25,7 +26,6 @@ const translatePath = useTranslatedPath(lang);
     <ul class="nav-links">
       <li><a href={translatePath('/tentang')}>{t('nav.tentang')}</a></li>
       <li><a href={translatePath('/direktori')}>{t('nav.direktori')}</a></li>
-      <li><a href={translatePath('/pautan')}>{t('nav.pautan')}</a></li>
       <li><a href={translatePath('/artikel')}>{t('nav.artikel')}</a></li>
       <li><a href={translatePath('/faq')}>FAQ</a></li>
       <li><a href={translatePath('/#suara')} class="nav-cta">{t('nav.suara')}</a></li>
@@ -37,7 +37,7 @@ const translatePath = useTranslatedPath(lang);
         </button>
         <div class="lang-dropdown">
             {Object.entries(languages).map(([code, label]) => (
-                <a href={translatePath('/', code)}>{label}</a>
+                <a href={translatePath(currentPathWithoutLang, code)}>{label}</a>
             ))}
         </div>
     </div>

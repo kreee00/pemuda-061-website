@@ -11,49 +11,57 @@ const FORM_URL = "https://forms.google.com/your-form-id-here";
     <div class="section-inner">
       <p class="section-tag reveal">// {t('section.feedback.tag')}</p>
       <h2 class="section-title reveal" set:html={t('section.feedback.title').replace('&', '<br/>&')} />
-      <p class="section-lead reveal">Kami di sini untuk mendengar. Setiap aduan, isu, dan cadangan yang anda hantar akan disalurkan kepada kepimpinan yang berkenaan.</p>
+      <p class="section-lead reveal">{t('section.feedback.lead')}</p>
 
       <div class="suara-grid">
         <div class="qr-block reveal">
           <div class="qr-frame">
             <div id="qrcode" data-url={FORM_URL}></div>
           </div>
-          <div class="qr-label">Imbas QR untuk akses borang</div>
+          <div class="qr-label">{t('section.feedback.qr.label')}</div>
           <a href={FORM_URL} target="_blank" class="btn-form" id="form-link">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
-            Hantar Aduan / Cadangan
+            {t('section.feedback.btn')}
           </a>
         </div>
 
         <div class="form-cta-block reveal">
           <div class="form-feature">
-            <div class="form-feature-icon">📍</div>
+            <div class="form-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(-25deg);"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-0.8"/></svg>
+            </div>
             <div class="form-feature-text">
-              <strong>Isu Kawasan</strong>
-              <p>Jalan rosak, longkang tersumbat, lampu jalan padam, kemudahan awam yang perlu pembaikan — laporkan terus kepada kami.</p>
+              <strong>{t('section.feedback.feature.1.t')}</strong>
+              <p>{t('section.feedback.feature.1.d')}</p>
             </div>
           </div>
           <div class="form-feature">
-            <div class="form-feature-icon">💡</div>
+            <div class="form-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-7 7c0 2.32 1.27 4.35 3.16 5.41a2 2 0 0 0 .84 1.59V18h6v-2a2 2 0 0 0 .84-1.59A7.01 7.01 0 0 0 19 9a7 7 0 0 0-7-7z"/></svg>
+            </div>
             <div class="form-feature-text">
-              <strong>Cadangan Program</strong>
-              <p>Ada idea untuk program belia, bengkel kemahiran, atau inisiatif komuniti? Kami ingin dengar dari anda.</p>
+              <strong>{t('section.feedback.feature.2.t')}</strong>
+              <p>{t('section.feedback.feature.2.d')}</p>
             </div>
           </div>
           <div class="form-feature">
-            <div class="form-feature-icon">🤝</div>
+            <div class="form-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>
+            </div>
             <div class="form-feature-text">
-              <strong>Mohon Bantuan</strong>
-              <p>Perlukan bantuan dalam urusan kebajikan, maklumat biasiswa, atau pertanyaan berkaitan parti? Hubungi kami.</p>
+              <strong>{t('section.feedback.feature.3.t')}</strong>
+              <p>{t('section.feedback.feature.3.d')}</p>
             </div>
           </div>
           <div class="form-feature">
-            <div class="form-feature-icon">🔒</div>
+            <div class="form-feature-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
             <div class="form-feature-text">
-              <strong>Sulit & Selamat</strong>
-              <p>Semua maklumat yang anda kongsi akan dikendalikan dengan penuh amanah dan tanggung jawab.</p>
+              <strong>{t('section.feedback.feature.4.t')}</strong>
+              <p>{t('section.feedback.feature.4.d')}</p>
             </div>
           </div>
         </div>
@@ -131,12 +139,12 @@ const FORM_URL = "https://forms.google.com/your-form-id-here";
     }
     .form-feature-icon {
       width: 44px; height: 44px;
-      background: var(--red-light);
+      background: rgba(204, 0, 1, 0.05);
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
+      color: var(--red);
       flex-shrink: 0;
     }
     .form-feature-text strong { display: block; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--text-main); }
