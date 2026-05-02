@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../../../i18n/ui';
+import { useTranslations, useTranslatedPath } from '../../../i18n/utils';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang as keyof typeof ui);
+const translatePath = useTranslatedPath(lang as keyof typeof ui);
+
+const articles = await getCollection('articles');
+articles.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+// Get all unique tags
+const allTags = [...new Set(articles.flatMap(article => article.data.tags || []))];
+
+// Content for English page header
+const header = {
+    en: {
+        tag: "Youth Discourse",
+        title: "Articles & Issues",
+        lead: "A collection of views, analyses, and shared current issues from Padang Rengas UMNO Youth."
+    }
+}
+const h = header[lang as keyof typeof header] || {
+    tag: t('section.articles.tag'),
+    title: t('nav.artikel'),
+    lead: t('section.articles.lead')
+};
+---
+
+<BaseLayout title={`${h.title} - ${t('hero.title')}`} lang={lang}>
+    <Navbar />
+    <main class="articles-container">
+        <header class="page-header reveal">
+            <p class="section-tag">{h.tag}</p>
+            <h1 class="section-title">{h.title}</h1>
+            <p class="section-lead">{h.lead}</p>
+        </header>
+
+        <div class="filters-container reveal">
+            <div class="filter-group">
+                <span class="filter-label">{t('page.articles.filter.lang')}</span>
+                <button class="filter-btn active" data-filter-lang="all">{t('page.direktori.filter.all')}</button>
+                <button class="filter-btn" data-filter-lang="ms">BM</button>
+                <button class="filter-btn" data-filter-lang="en">EN</button>
+            </div>
+            
+            <div class="filter-group">
+                <span class="filter-label">{t('page.articles.filter.tag')}</span>
+                <button class="filter-btn active" data-filter-tag="all">{t('page.direktori.filter.all')}</button>
+                {allTags.map(tag => (
+                    <button class="filter-btn" data-filter-tag={tag}>{tag}</button>
+                ))}
+            </div>
+        </div>
+
+        <div class="articles-grid">
+            {articles.length > 0 ? (
+                articles.map(article => (
+                    <article class="article-card reveal" data-lang={article.data.lang} data-tags={(article.data.tags || []).join(',')}>
+                        <a href={translatePath(`/artikel/${article.slug}`, article.data.lang)}>
+                            <div class="article-image">
+                                <img src={article.data.image || '/pemuda-061-website/images/logo/umno-logo.png'} alt={article.data.title} />
+                            </div>
+                            <div class="article-body">
+                                <div class="article-meta">
+                                    {article.data.pubDate.toLocaleDateString()}
+                                    <span class="lang-badge">{article.data.lang.toUpperCase()}</span>
+                                    {article.data.tags && article.data.tags.length > 0 && (
+                                        <span class="tags-list"> · {article.data.tags.join(', ')}</span>
+                                    )}
+                                </div>
+                                <h2 class="article-title">{article.data.title}</h2>
+                                <p class="article-desc">{article.data.description}</p>
+                                <div class="article-footer">
+                                    <span class="author">{t('article.by')} {article.data.author}</span>
+                                    <span class="read-more">{t('article.read_more')}</span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                ))
+            ) : (
+                <div class="no-articles reveal">
+                    <p>{t('page.articles.no_content')}</p>
+                </div>
+            )}
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .articles-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 10rem 1.5rem 8rem;
+    }
+    .page-header {
+        margin-bottom: 4rem;
+        text-align: center;
+    }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+    .section-lead {
+        color: var(--text-muted);
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .filters-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-bottom: 4rem;
+        padding: 2rem;
+        background: var(--bg-secondary);
+        border-radius: 24px;
+        border: 1px solid var(--line);
+    }
+    .filter-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .filter-label {
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        color: var(--text-main);
+        margin-right: 0.5rem;
+        min-width: 80px;
+    }
+    .filter-btn {
+        background: var(--white);
+        border: 1px solid var(--line);
+        padding: 0.5rem 1.25rem;
+        border-radius: 980px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: var(--text-muted);
+    }
+    .filter-btn:hover {
+        border-color: var(--red);
+        color: var(--red);
+    }
+    .filter-btn.active {
+        background: var(--red);
+        border-color: var(--red);
+        color: var(--white);
+    }
+
+    .articles-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 3rem;
+    }
+    .article-card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: var(--shadow);
+    }
+    .article-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        border-color: var(--red);
+    }
+    .article-card a {
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+    .article-image {
+        height: 220px;
+        overflow: hidden;
+    }
+    .article-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .article-card:hover .article-image img {
+        transform: scale(1.05);
+    }
+    .article-body {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+    }
+    .article-meta {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--red);
+        margin-bottom: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .lang-badge {
+        background: var(--bg-secondary);
+        padding: 0.1rem 0.4rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+    }
+    .tags-list {
+        color: var(--text-muted);
+        opacity: 0.7;
+    }
+    .article-title {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+        color: var(--text-main);
+        font-weight: 700;
+    }
+    .article-desc {
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 2rem;
+        flex-grow: 1;
+    }
+    .article-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line);
+    }
+    .author {
+        color: var(--text-main);
+        font-weight: 600;
+    }
+    .read-more {
+        color: var(--red);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+    }
+    .no-articles {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 4rem;
+        background: var(--bg-secondary);
+        border-radius: 24px;
+        color: var(--text-muted);
+        border: 1px dashed var(--line);
+    }
+
+    @media (max-width: 768px) {
+        .filters-container {
+            padding: 1.5rem;
+        }
+        .filter-label {
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+    }
+</style>
+
+<script>
+    function setupFilters() {
+        const langBtns = document.querySelectorAll('[data-filter-lang]');
+        const tagBtns = document.querySelectorAll('[data-filter-tag]');
+        const articles = document.querySelectorAll('.article-card');
+
+        let activeLang = 'all';
+        let activeTag = 'all';
+
+        function filterArticles() {
+            articles.forEach(article => {
+                const articleLang = article.getAttribute('data-lang');
+                const articleTags = article.getAttribute('data-tags').split(',');
+                
+                const langMatch = activeLang === 'all' || articleLang === activeLang;
+                const tagMatch = activeTag === 'all' || articleTags.includes(activeTag);
+
+                if (langMatch && tagMatch) {
+                    (article as HTMLElement).style.display = 'flex';
+                } else {
+                    (article as HTMLElement).style.display = 'none';
+                }
+            });
+        }
+
+        langBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeLang = btn.getAttribute('data-filter-lang');
+                filterArticles();
+            });
+        });
+
+        tagBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tagBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeTag = btn.getAttribute('data-filter-tag');
+                filterArticles();
+            });
+        });
+    }
+
+    setupFilters();
+    // Re-setup on view transitions if used
+    document.addEventListener('astro:after-swap', setupFilters);
+</script>

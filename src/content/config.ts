@@ -8,7 +8,8 @@ const articles = defineCollection({
     pubDate: z.date(),
     author: z.string(),
     image: z.string().optional(),
-    lang: z.enum(['ms', 'en']).default('ms'),
+    lang: z.enum(['ms', 'en']),
+    tags: z.array(z.string()).default([]),
   }),
 });
 

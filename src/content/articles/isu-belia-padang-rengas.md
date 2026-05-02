@@ -4,6 +4,7 @@ description: "Bagaimana belia tempatan boleh memanfaatkan peluang dalam ekonomi 
 pubDate: 2026-05-01
 author: "Admin Pemuda"
 lang: "ms"
+tags: ["Ekonomi"]
 ---
 
 # Masa Depan Belia Padang Rengas
