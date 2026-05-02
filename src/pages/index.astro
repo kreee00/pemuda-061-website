@@ -32,10 +32,10 @@ const latestArticles = articles.slice(0, 3);
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <p class="section-tag">WACANA & ISU</p>
-                        <h2 class="section-title">Artikel Terkini</h2>
+                        <p class="section-tag">{t('section.articles.tag')}</p>
+                        <h2 class="section-title">{t('section.articles.title')}</h2>
                     </div>
-                    <a href={translatePath('/artikel')} class="view-all">Lihat Semua →</a>
+                    <a href={translatePath('/artikel')} class="view-all">{t('section.articles.view_all')}</a>
                 </div>
 
                 <div class="articles-grid">

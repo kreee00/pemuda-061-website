@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en' } },
+  ];
+}
+
+const { lang } = Astro.params;
+const t = useTranslations(lang as keyof typeof ui);
+
+const achievements = await getCollection('achievements', ({ data }) => data.lang === lang);
+---
+
+<BaseLayout title={`${t('page.sumbangan.title')} - ${t('hero.title')}`} lang={lang}>
+    <Navbar />
+    <main class="page-container">
+        <header class="page-header">
+            <p class="section-tag">// {t('page.sumbangan.tag')}</p>
+            <h1 class="section-title">{t('page.sumbangan.title')}</h1>
+            <p class="section-lead">{t('page.sumbangan.lead')}</p>
+        </header>
+
+        <div class="achievements-list">
+            {achievements.length > 0 ? (
+                achievements.map(async (a) => {
+                    const { Content } = await a.render();
+                    return (
+                        <div class="achievement-item">
+                            <div class="achievement-meta">
+                                <span class="achievement-date">{a.data.date}</span>
+                            </div>
+                            <h2 class="achievement-title">{a.data.title}</h2>
+                            <p class="achievement-desc">{a.data.description}</p>
+                            <div class="achievement-content">
+                                <Content />
+                            </div>
+                        </div>
+                    );
+                })
+            ) : (
+                <div class="no-content">
+                    <p>{lang === 'en' ? 'No achievements found for this language.' : 'Tiada pencapaian dijumpai untuk bahasa ini.'}</p>
+                </div>
+            )}
+        </div>
+    </main>
+    <Footer />
+</BaseLayout>
+
+<style>
+    .page-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 8rem 1.5rem 5rem;
+    }
+    .page-header { margin-bottom: 5rem; text-align: center; }
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .section-lead { color: var(--text-muted); font-size: 1.1rem; }
+    
+    .achievements-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+    }
+    .achievement-item {
+        border-left: 1px solid var(--line);
+        padding-left: 2rem;
+        position: relative;
+    }
+    .achievement-item::before {
+        content: '';
+        position: absolute;
+        left: -5px;
+        top: 0;
+        width: 9px;
+        height: 9px;
+        background: var(--red);
+        border-radius: 50%;
+    }
+    .achievement-meta { margin-bottom: 0.5rem; }
+    .achievement-date {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--red);
+        text-transform: uppercase;
+    }
+    .achievement-title {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        color: var(--text-main);
+    }
+    .achievement-desc {
+        font-size: 1.1rem;
+        color: var(--text-main);
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+    }
+    .achievement-content {
+        color: var(--text-muted);
+        line-height: 1.8;
+    }
+    .no-content {
+        text-align: center;
+        padding: 3rem;
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        color: var(--text-muted);
+    }
+</style>

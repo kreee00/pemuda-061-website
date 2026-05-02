@@ -11,31 +11,37 @@ const t = useTranslations(lang);
 const achievements = await getCollection('achievements', ({ data }) => data.lang === lang);
 ---
 
-<BaseLayout title={`Sumbangan & Pencapaian - ${t('hero.title')}`} lang={lang}>
+<BaseLayout title={`${t('page.sumbangan.title')} - ${t('hero.title')}`} lang={lang}>
     <Navbar />
     <main class="page-container">
         <header class="page-header">
-            <p class="section-tag">// Sumbangan & Pencapaian</p>
-            <h1 class="section-title">Khidmat Bakti Kami</h1>
-            <p class="section-lead">Laporan aktiviti dan impak Pemuda UMNO Padang Rengas kepada komuniti.</p>
+            <p class="section-tag">// {t('page.sumbangan.tag')}</p>
+            <h1 class="section-title">{t('page.sumbangan.title')}</h1>
+            <p class="section-lead">{t('page.sumbangan.lead')}</p>
         </header>
 
         <div class="achievements-list">
-            {achievements.map(async (a) => {
-                const { Content } = await a.render();
-                return (
-                    <div class="achievement-item">
-                        <div class="achievement-meta">
-                            <span class="achievement-date">{a.data.date}</span>
+            {achievements.length > 0 ? (
+                achievements.map(async (a) => {
+                    const { Content } = await a.render();
+                    return (
+                        <div class="achievement-item">
+                            <div class="achievement-meta">
+                                <span class="achievement-date">{a.data.date}</span>
+                            </div>
+                            <h2 class="achievement-title">{a.data.title}</h2>
+                            <p class="achievement-desc">{a.data.description}</p>
+                            <div class="achievement-content">
+                                <Content />
+                            </div>
                         </div>
-                        <h2 class="achievement-title">{a.data.title}</h2>
-                        <p class="achievement-desc">{a.data.description}</p>
-                        <div class="achievement-content">
-                            <Content />
-                        </div>
-                    </div>
-                );
-            })}
+                    );
+                })
+            ) : (
+                <div class="no-content">
+                    <p>{lang === 'en' ? 'No achievements found for this language.' : 'Tiada pencapaian dijumpai untuk bahasa ini.'}</p>
+                </div>
+            )}
         </div>
     </main>
     <Footer />
@@ -63,7 +69,7 @@ const achievements = await getCollection('achievements', ({ data }) => data.lang
       line-height: 1.15;
       margin-bottom: 1.2rem;
     }
-    .section-lead { color: var(--muted); font-size: 1.1rem; }
+    .section-lead { color: var(--text-muted); font-size: 1.1rem; }
     
     .achievements-list {
         display: flex;
@@ -96,15 +102,23 @@ const achievements = await getCollection('achievements', ({ data }) => data.lang
         font-family: var(--font-display);
         font-size: 2rem;
         margin-bottom: 1rem;
+        color: var(--text-main);
     }
     .achievement-desc {
         font-size: 1.1rem;
-        color: var(--white);
+        color: var(--text-main);
         margin-bottom: 1.5rem;
         font-weight: 400;
     }
     .achievement-content {
-        color: var(--muted);
+        color: var(--text-muted);
         line-height: 1.8;
+    }
+    .no-content {
+        text-align: center;
+        padding: 3rem;
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        color: var(--text-muted);
     }
 </style>

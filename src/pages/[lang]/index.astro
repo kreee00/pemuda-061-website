@@ -50,10 +50,10 @@ const content = {
             <div class="container">
                 <div class="section-header">
                     <div>
-                        <p class="section-tag">{lang === 'en' ? 'LATEST UPDATES' : 'WACANA & ISU'}</p>
-                        <h2 class="section-title">{lang === 'en' ? 'Latest Articles' : 'Artikel Terkini'}</h2>
+                        <p class="section-tag">{t('section.articles.tag')}</p>
+                        <h2 class="section-title">{t('section.articles.title')}</h2>
                     </div>
-                    <a href={translatePath('/artikel')} class="view-all">{lang === 'en' ? 'View All →' : 'Lihat Semua →'}</a>
+                    <a href={translatePath('/artikel')} class="view-all">{t('section.articles.view_all')}</a>
                 </div>
                 
                 <div class="articles-grid">

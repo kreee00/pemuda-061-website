@@ -35,7 +35,7 @@ const c = content[lang as keyof typeof content];
         <!-- Hero Section -->
         <section class="about-hero">
             <div class="container">
-                <p class="section-tag reveal">{t('section.about.tag')}</p>
+                <p class="section-tag reveal">01 — ABOUT US</p>
                 <h1 class="reveal">{c.heroTitle} <br/><span>Padang Rengas</span></h1>
             </div>
         </section>
@@ -50,9 +50,7 @@ const c = content[lang as keyof typeof content];
                         <p>{c.historyUMNO2}</p>
                     </div>
                     <div class="history-image reveal">
-                        <div class="image-placeholder">
-                            <span>FOTO PENUBUHAN 1946</span>
-                        </div>
+                        <img src="/pemuda-061-website/images/umno-history/dato-onn-umno-establishment.jpeg" alt="Establishment of UMNO 1946" class="history-img" />
                     </div>
                 </div>
 
@@ -63,9 +61,55 @@ const c = content[lang as keyof typeof content];
                         <p>{c.historyPemuda2}</p>
                     </div>
                     <div class="history-image reveal">
-                        <div class="image-placeholder">
-                            <span>FOTO PEMUDA AKTIF</span>
+                        <img src="/pemuda-061-website/images/umno-history/old-photo-pemuda-umno.jpg" alt="UMNO Youth Speech Course" class="history-img" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Symbols Section (Flag & Logo) -->
+        <section class="symbols-section">
+            <div class="container">
+                <div class="symbol-grid">
+                    <div class="symbol-content reveal">
+                        <p class="section-tag">OUR IDENTITY</p>
+                        <h2 class="section-title">Sang Saka Bangsa</h2>
+                        <p>
+                            The UMNO flag, known as "Sang Saka Bangsa", is a sacred symbol of the Malay struggle. It was first hoisted during the assembly against the Malayan Union in 1946.
+                        </p>
+                        <div class="symbol-details">
+                            <div class="detail-item">
+                                <strong>Red & White:</strong> The red stripe symbolizes courage, while the white stripe symbolizes the purity of the struggle.
+                            </div>
+                            <div class="detail-item">
+                                <strong>Yellow Circle:</strong> Represents the sovereignty of the Malay Rulers and the loyalty of the people.
+                            </div>
+                            <div class="detail-item">
+                                <strong>Green Keris:</strong> Symbolizes Malay supremacy and the sovereignty of Islam as the official religion.
+                            </div>
                         </div>
+                    </div>
+                    <div class="symbol-image reveal">
+                        <div class="flag-container">
+                            <img src="/pemuda-061-website/images/umno-history/sang-saka-bangsa.svg" alt="UMNO Flag Sang Saka Bangsa" />
+                        </div>
+                        <p class="image-caption">Sang Saka Bangsa: Symbol of Courage & Purity</p>
+                    </div>
+                </div>
+
+                <div class="symbol-grid reverse">
+                    <div class="symbol-content reveal">
+                        <h2 class="section-title">Official UMNO Logo</h2>
+                        <p>
+                            The UMNO logo combines traditional elements and national aspirations. It is not just an identification mark, but a manifestation of the party's vision in dignifying the nation on the world stage.
+                        </p>
+                        <p>
+                            This logo emphasizes the unity of heart and unwavering determination in safeguarding the interests of the Malays and Bumiputeras in accordance with the national constitution.
+                        </p>
+                    </div>
+                    <div class="symbol-image reveal">
+                        <img src="/pemuda-061-website/images/logo/umno-logo.png" alt="Official UMNO Logo" class="logo-display" />
+                        <p class="image-caption">Official Logo of the United Malays National Organization</p>
                     </div>
                 </div>
             </div>
@@ -77,33 +121,81 @@ const c = content[lang as keyof typeof content];
                 <h2 class="section-title text-center reveal">{t('section.anthem.title')}</h2>
                 <div class="anthem-grid">
                     <div class="lyrics-card reveal">
-                        <h3>Sang Saka Bangsa</h3>
+                        <h3>Bersatu, Bersetia, Berkhidmat (Official UMNO Anthem)</h3>
                         <p class="lyrics">
                             Bersatu kita bersatu<br/>
                             Dengan setia berganding bahu<br/>
                             Jiwa teguh berpadu<br/>
                             Kita rumpun Melayu<br/><br/>
+
+                            Mendukung hasrat semua<br/>
+                            Berjasa pada bangsa<br/>
+                            Agama dan negara<br/><br/>
                             
-                            Bersatu bersetia berkhidmat<br/>
-                            Cogan setia yang keramat<br/>
-                            UMNO sebuah amanat<br/>
-                            Untuk bangsa dan juga negara
+                            Lambang kita yang gagah<br/>
+                            Dipandang mulia dan indah<br/>
+                            Bersatu, bersetia, berkhidmat<br/>
+                            Cogan katanya<br/><br/>
+                            
+                            UMNO terus mara<br/>
+                            Untuk rakyat Malaysia
                         </p>
-                        <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">* The UMNO anthem is traditionally sung in Malay.</p>
+                        <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">* The anthem is traditionally sung in its original Malay version.</p>
                     </div>
                     <div class="video-container reveal">
                         <div class="youtube-embed">
                             <iframe 
                                 width="100%" 
                                 height="315" 
-                                src="https://www.youtube.com/embed/P66X5T_Rz0k" 
+                                src="https://www.youtube.com/embed/4_PZazvGn70" 
                                 title="YouTube video player" 
                                 frameborder="0" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                                 allowfullscreen>
                             </iframe>
                         </div>
-                        <p class="video-caption">UMNO Official Anthem: Sang Saka Bangsa</p>
+                        <p class="video-caption">Official UMNO Anthem: Bersatu, Bersetia, Berkhidmat</p>
+                    </div>
+                </div>
+                <div class="anthem-grid">
+                    <div class="lyrics-card reveal">
+                        <h3>Youth Pledge (Official UMNO Youth Anthem)</h3>
+                        <p class="lyrics">
+                            Kami pemuda Malaysia<br/>
+                            Bersatu and padu tenaga<br/>
+                            Berjuang berkorban jiwa raga<br/>
+                            Untuk ketahanan bangsa<br/><br/>
+                            
+                            Pemuda harapan negara<br/>
+                            Membela dan membuat jasa<br/>
+                            Membina negara kaya raya<br/>
+                            Ibu pertiwi Malaysia<br/><br/>
+                            
+                            Mari kita bersatu dan berikrar<br/>
+                            Mengaku dan bersumpah<br/>
+                            Menjunjung agama bangsa negara<br/>
+                            Bersungguh dan setia<br/><br/>
+                            
+                            Kami pemuda Malaysia<br/>
+                            Merupakan benteng yang waja<br/>
+                            Pertahan kedaulatan agama<br/>
+                            Serta bangsa dan negara
+                        </p>
+                        <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-muted);">* The UMNO Youth anthem is traditionally sung in Malay.</p>
+                    </div>
+                    <div class="video-container reveal">
+                        <div class="youtube-embed">
+                            <iframe 
+                                width="100%" 
+                                height="315" 
+                                src="https://www.youtube.com/embed/FJfYia20LqY" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <p class="video-caption">Official UMNO Youth Anthem: Ikrar Pemuda</p>
                     </div>
                 </div>
             </div>
@@ -162,21 +254,16 @@ const c = content[lang as keyof typeof content];
         margin-bottom: 1.2rem;
     }
 
-    .history-image .image-placeholder {
+    .history-image .image-placeholder,
+    .history-image img {
+        width: 100%;
+        height: auto;
         aspect-ratio: 16 / 10;
-        background: var(--bg-secondary);
+        object-fit: cover;
         border-radius: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         border: 1px solid var(--line);
-    }
-    .history-image span {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--text-muted);
-        opacity: 0.5;
+        background: var(--bg-secondary);
+        display: block;
     }
 
     .anthem-section {
@@ -240,5 +327,86 @@ const c = content[lang as keyof typeof content];
             grid-template-columns: 1fr;
             gap: 2rem;
         }
+    }
+
+    /* Symbols Section Styles */
+    .symbols-section {
+        padding: 8rem 0;
+        border-top: 1px solid var(--line);
+    }
+    .symbol-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 6rem;
+        align-items: center;
+        margin-bottom: 8rem;
+    }
+    .symbol-grid.reverse { direction: rtl; }
+    .symbol-grid.reverse .symbol-content { direction: ltr; }
+
+    .symbol-details {
+        margin-top: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .detail-item {
+        font-size: 1rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding-left: 1.5rem;
+        position: relative;
+    }
+    .detail-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 8px;
+        height: 8px;
+        background: var(--red);
+        border-radius: 2px;
+    }
+    .detail-item strong { color: var(--text-main); }
+
+    .flag-container {
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        border: 1px solid var(--line);
+        background: var(--white);
+    }
+    .flag-container img {
+        width: 100%;
+        aspect-ratio: 2 / 1;
+        object-fit: contain;
+        display: block;
+    }
+
+    .logo-display {
+        width: 80%;
+        max-width: 300px;
+        height: auto;
+        margin: 0 auto;
+        display: block;
+        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    }
+
+    .image-caption {
+        margin-top: 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 992px) {
+        .symbol-grid, .symbol-grid.reverse {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 6rem;
+        }
+        .logo-display { width: 60%; }
     }
 </style>

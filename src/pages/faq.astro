@@ -14,27 +14,33 @@ const faqs = await getCollection('faq', ({ data }) => {
 faqs.sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title={`FAQ - ${t('hero.title')}`} lang={lang}>
+<BaseLayout title={`${t('page.faq.title')} - ${t('hero.title')}`} lang={lang}>
     <Navbar />
     <main class="faq-container">
         <header class="page-header">
-            <p class="section-tag">// FAQ</p>
-            <h1 class="section-title">Soalan Lazim</h1>
-            <p class="section-lead">Segala jawapan kepada persoalan anda mengenai Pemuda UMNO Padang Rengas.</p>
+            <p class="section-tag">// {t('page.faq.tag')}</p>
+            <h1 class="section-title">{t('page.faq.title')}</h1>
+            <p class="section-lead">{t('page.faq.lead')}</p>
         </header>
 
         <div class="faq-list">
-            {faqs.map(async (f) => {
-                const { Content } = await f.render();
-                return (
-                    <details class="faq-item">
-                        <summary>{f.data.question}</summary>
-                        <div class="faq-content">
-                            <Content />
-                        </div>
-                    </details>
-                );
-            })}
+            {faqs.length > 0 ? (
+                faqs.map(async (f) => {
+                    const { Content } = await f.render();
+                    return (
+                        <details class="faq-item">
+                            <summary>{f.data.question}</summary>
+                            <div class="faq-content">
+                                <Content />
+                            </div>
+                        </details>
+                    );
+                })
+            ) : (
+                <div class="no-content">
+                    <p>{t('page.faq.no_content')}</p>
+                </div>
+            )}
         </div>
     </main>
     <Footer />
@@ -66,7 +72,7 @@ faqs.sort((a, b) => a.data.order - b.data.order);
       margin-bottom: 1.2rem;
     }
     .section-lead {
-        color: var(--muted);
+        color: var(--text-muted);
         font-size: 1.1rem;
     }
     .faq-list {
@@ -75,7 +81,7 @@ faqs.sort((a, b) => a.data.order - b.data.order);
         gap: 1rem;
     }
     .faq-item {
-        background: var(--charcoal);
+        background: var(--bg-secondary);
         border: 1px solid var(--line);
         border-radius: 12px;
         overflow: hidden;
@@ -102,7 +108,14 @@ faqs.sort((a, b) => a.data.order - b.data.order);
     }
     .faq-content {
         padding: 0 1.5rem 1.5rem;
-        color: var(--muted);
+        color: var(--text-muted);
         line-height: 1.7;
+    }
+    .no-content {
+        text-align: center;
+        padding: 3rem;
+        background: var(--bg-secondary);
+        border-radius: 12px;
+        color: var(--text-muted);
     }
 </style>
